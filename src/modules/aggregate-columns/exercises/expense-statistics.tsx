@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-aggregate-columns-expense-statistics',
+	exerciseId: 'expense-statistics',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Summarize the expense-request distribution.</Par>
-			<Par>Goal: Use different aggregate measures for each cost centre.</Par>
+			{/* Purpose: Summarize the expense-request distribution. */}
+			{/* Goal: Use different aggregate measures for each cost centre. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Use different aggregate measures for each cost centre.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Use different aggregate measures for each cost centre. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

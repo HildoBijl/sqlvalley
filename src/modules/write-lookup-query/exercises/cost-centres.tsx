@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-lookup-query-cost-centres',
+	exerciseId: 'cost-centres',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Identify the cost centre tied to the disputed requests.</Par>
-			<Par>Goal: Use a correlated existence condition.</Par>
+			{/* Purpose: Identify the cost centre tied to the disputed requests. */}
+			{/* Goal: Use a correlated existence condition. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Use a correlated existence condition.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Use a correlated existence condition. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

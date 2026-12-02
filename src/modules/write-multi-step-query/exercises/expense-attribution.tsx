@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-multi-step-query-expense-attribution',
+	exerciseId: 'expense-attribution',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Attribute repeated duplicate service requests.</Par>
-			<Par>Goal: Separate the insertion actor from requesters, approvers and payment evidence.</Par>
+			{/* Purpose: Attribute repeated duplicate service requests. */}
+			{/* Goal: Separate the insertion actor from requesters, approvers and payment evidence. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Separate the insertion actor from requesters, approvers and payment evidence.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Separate the insertion actor from requesters, approvers and payment evidence. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

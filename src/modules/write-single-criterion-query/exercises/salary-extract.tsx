@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-single-criterion-query-salary-extract',
+	exerciseId: 'salary-extract',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Inspect a focused salary extract.</Par>
-			<Par>Goal: Compare the directory with a signed agreement.</Par>
+			{/* Purpose: Inspect a focused salary extract. */}
+			{/* Goal: Compare the directory with a signed agreement. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Compare the directory with a signed agreement.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Compare the directory with a signed agreement. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

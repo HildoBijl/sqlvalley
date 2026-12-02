@@ -6,19 +6,19 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve all contracts ordered by end date ASC with unknown end dates LAST, then employee ID and start date ascending.',
+		problem: 'Retrieve all contracts ordered by end date, earliest first, with contracts that have no end date at the end. Break ties by employee ID (lowest first), then start date (earliest first).',
 		query: 'SELECT * FROM contracts ORDER BY end_date ASC NULLS LAST, e_id ASC, start_date ASC',
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
 	},
 	{
-		problem: 'Retrieve all contracts ordered by end date DESC with unknown end dates FIRST, then employee ID and start date ascending.',
+		problem: 'Retrieve all contracts ordered by end date, latest first, with contracts that have no end date at the beginning. Break ties by employee ID (lowest first), then start date (earliest first).',
 		query: 'SELECT * FROM contracts ORDER BY end_date DESC NULLS FIRST, e_id ASC, start_date ASC',
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
 	},
 	{
-		problem: 'Retrieve all contracts ordered by end date ASC with unknown end dates FIRST, then employee ID and start date ascending.',
+		problem: 'Retrieve all contracts ordered by end date, earliest first, with contracts that have no end date at the beginning. Break ties by employee ID (lowest first), then start date (earliest first).',
 		query: 'SELECT * FROM contracts ORDER BY end_date ASC NULLS FIRST, e_id ASC, start_date ASC',
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-sort-and-limit-rows-contract-endings',
+	exerciseId: 'contract-endings',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualRowOrder:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Order employment history explicitly.</Par>
-			<Par>Goal: Place unknown end dates and break ties predictably.</Par>
+			{/* Purpose: Order employment history explicitly. */}
+			{/* Goal: Place unknown end dates and break ties predictably. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Place unknown end dates and break ties predictably.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Place unknown end dates and break ties predictably. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

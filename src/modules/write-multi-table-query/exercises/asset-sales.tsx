@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-multi-table-query-asset-sales',
+	exerciseId: 'asset-sales',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Link recorded assets to selected completed deals.</Par>
-			<Par>Goal: Compare related values without treating an estimate as proof of wrongdoing.</Par>
+			{/* Purpose: Link recorded assets to selected completed deals. */}
+			{/* Goal: Compare related values without treating an estimate as proof of wrongdoing. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Compare related values without treating an estimate as proof of wrongdoing.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Compare related values without treating an estimate as proof of wrongdoing. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

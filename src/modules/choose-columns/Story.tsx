@@ -8,8 +8,8 @@ export function Story({ completed }: StoryProps) {
 function StoryOpening() {
 	return <>
 		<Opening />
-		<Par>{'Purpose: Introduce staff complaints through Paris’s coordination work.'}</Par>
-		<Par>{'Goal: Establish what the recorded fields say without attributing an error.'}</Par>
+		{/* Purpose: Introduce staff complaints through Paris’s coordination work. */}
+		{/* Goal: Establish what the recorded fields say without attributing an error. */}
 		<SpeechBox person="paris"><Par>{'Staff have brought me failed notifications, leave discrepancies and travel claims assessed from unexpected locations. Could you pull the relevant fields before we try to explain them?'}</Par></SpeechBox>
 		<SpeechBox person="caesar"><Par>{'Let’s get the facts first. This may simply be a handoff problem.'}</Par></SpeechBox>
 	</>
@@ -18,8 +18,8 @@ function StoryOpening() {
 function StoryConclusion() {
 	return <>
 		<Conclusion />
-		<Par>Purpose: Connect the exercise findings.</Par>
-		<Par>{'Goal: Establish what the recorded fields say without attributing an error.'}</Par>
+		{/* Purpose: Connect the exercise findings. */}
+		{/* Goal: Establish what the recorded fields say without attributing an error. */}
 		<SpeechBox person="paris"><Par>{'The extracts give us specific records to compare with the staff’s approved information. I’ll follow up through the teams handling those requests.'}</Par></SpeechBox>
 		<SpeechBox person="caesar"><Par>{'There are problems to address, but that does not yet tell us someone caused them deliberately.'}</Par></SpeechBox>
 	</>

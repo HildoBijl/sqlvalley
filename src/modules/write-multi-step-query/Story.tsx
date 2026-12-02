@@ -7,8 +7,8 @@ export function Story({ completed }: StoryProps) {
 
 function StoryOpening() {
 	return <>
-		<Par>{'Purpose: Combine earlier discrepancies with independently retained evidence.'}</Par>
-		<Par>{'Goal: Identify the responsible insiders only after complete evidence chains are checked.'}</Par>
+		{/* Purpose: Combine earlier discrepancies with independently retained evidence. */}
+		{/* Goal: Identify the responsible insiders only after complete evidence chains are checked. */}
 		<SpeechBox person="caesar"><Par>{'Staff administration, company money, and the case for the pivot: the apparent motives are scattered. I still cannot understand why one mole would want all of this.'}</Par></SpeechBox>
 		<SpeechBox person="marcelle"><Par>{'I obtained an independently retained, signed change-log export. It records authenticated individual accounts, not just who was present. Combine those events with the business discrepancies; an unrelated edit proves nothing.'}</Par></SpeechBox>
 	</>
@@ -16,8 +16,8 @@ function StoryOpening() {
 
 function StoryConclusion() {
 	return <>
-		<Par>Purpose: Connect the exercise findings.</Par>
-		<Par>{'Goal: Identify the responsible insiders only after complete evidence chains are checked.'}</Par>
+		{/* Purpose: Connect the exercise findings. */}
+		{/* Goal: Identify the responsible insiders only after complete evidence chains are checked. */}
 		<SpeechBox person="caesar"><Par>{'These were separate actions by three people. That explains why the supposed single mole’s motives never fitted together.'}</Par></SpeechBox>
 		<SpeechBox person="marcelle"><Par>{'Before this argument goes any further—breaking news. Exposés, raids, arrests and asset freezes across several countries. Every person named in this report is a HeriShare client.'}</Par></SpeechBox>
 		<SpeechBox person="caesar"><Par>{'Those confidential client requests… who was Wheatley actually working for?'}</Par></SpeechBox>

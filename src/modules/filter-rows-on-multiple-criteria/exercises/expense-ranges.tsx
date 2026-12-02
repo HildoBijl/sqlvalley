@@ -44,25 +44,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-filter-rows-on-multiple-criteria-expense-ranges',
+	exerciseId: 'expense-ranges',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Separate a disputed service from unrelated spending.</Par>
-			<Par>Goal: Combine text matching with numeric boundaries.</Par>
+			{/* Purpose: Separate a disputed service from unrelated spending. */}
+			{/* Goal: Combine text matching with numeric boundaries. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Combine text matching with numeric boundaries.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Combine text matching with numeric boundaries. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

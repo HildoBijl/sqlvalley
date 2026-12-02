@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-choose-columns-cities',
+	exerciseId: 'cities',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Inspect the location values used for travel administration.</Par>
-			<Par>Goal: Find the recorded city while keeping attribution open.</Par>
+			{/* Purpose: Inspect the location values used for travel administration. */}
+			{/* Goal: Find the recorded city while keeping attribution open. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Find the recorded city while keeping attribution open.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Find the recorded city while keeping attribution open. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

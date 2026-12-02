@@ -32,7 +32,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-process-columns-commissions',
+	exerciseId: 'commissions',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -40,18 +40,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Calculate an illustrative commission.</Par>
-			<Par>Goal: Keep hypothetical fees separate from actual company revenue.</Par>
+			{/* Purpose: Calculate an illustrative commission. */}
+			{/* Goal: Keep hypothetical fees separate from actual company revenue. */}
 			<SpeechBox person="bob"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Keep hypothetical fees separate from actual company revenue.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Keep hypothetical fees separate from actual company revenue. */}
 			<SpeechBox person="bob"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

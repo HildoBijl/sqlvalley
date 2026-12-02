@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-choose-columns-contacts',
+	exerciseId: 'contacts',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Inspect the contact channel behind a failed notification.</Par>
-			<Par>Goal: Compare the recorded channel with staff-confirmed information.</Par>
+			{/* Purpose: Inspect the contact channel behind a failed notification. */}
+			{/* Goal: Compare the recorded channel with staff-confirmed information. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Compare the recorded channel with staff-confirmed information.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Compare the recorded channel with staff-confirmed information. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

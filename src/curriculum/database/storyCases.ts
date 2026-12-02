@@ -10,6 +10,14 @@ export const expenseCases = [
 	{ originalId: 509905, duplicateId: 509906, amount: 18750, department: 2100, requester: 72738553, approver: 14338498, description: 'Platform support - invoice LS-316', firstDate: '2025-04-02', secondDate: '2025-04-11' },
 ] as const
 
+// Routine requests make the date, amount and approval criteria distinguish different rows.
+export const routineExpenseRows = [
+	[509907, 4500, 4100, 'Reference image licensing', '2025-02-26', 47132966, null],
+	[509908, 7250, 4100, 'Condition report photography', '2025-03-26', 47132966, 63336966],
+	[509909, 9800, 2100, 'Staging environment review - invoice LS-297', '2025-03-25', 72738553, null],
+	[509910, 22400, 2100, 'Infrastructure monitoring renewal - invoice LS-341', '2025-04-17', 72738553, 14338498],
+] as const
+
 export const saleCases = [
 	{ id: 25031001, date: '2025-03-10', product: 100088, category: 'PAINTING', price: 195500, recordedPrice: 39500 },
 	{ id: 25031204, date: '2025-03-12', product: 100264, category: 'CERAMIC', price: 406500, recordedPrice: 86500 },

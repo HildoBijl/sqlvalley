@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-sort-and-limit-rows-expense-pages',
+	exerciseId: 'expense-pages',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualRowOrder:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Extract a page of an ordered spending report.</Par>
-			<Par>Goal: Apply sorting, limits and offsets consistently.</Par>
+			{/* Purpose: Extract a page of an ordered spending report. */}
+			{/* Goal: Apply sorting, limits and offsets consistently. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Apply sorting, limits and offsets consistently.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Apply sorting, limits and offsets consistently. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

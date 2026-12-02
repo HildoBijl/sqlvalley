@@ -8,8 +8,8 @@ export function Story({ completed }: StoryProps) {
 function StoryOpening() {
 	return <>
 		<Opening />
-		<Par>{'Purpose: Follow an ordinary department’s spending complaint.'}</Par>
-		<Par>{'Goal: Locate requests worth reconciling without claiming payments or theft.'}</Par>
+		{/* Purpose: Follow an ordinary department’s spending complaint. */}
+		{/* Goal: Locate requests worth reconciling without claiming payments or theft. */}
 		<SpeechBox person="caesar"><Par>{'A department says its recorded spending includes requests it cannot reconcile with its purchase paperwork. Please isolate the relevant entries.'}</Par></SpeechBox>
 		<SpeechBox person="elvis"><Par>{'Happy to explain the Finance fields. A request and a completed payment are different things, so let’s see what was actually recorded.'}</Par></SpeechBox>
 	</>
@@ -18,8 +18,8 @@ function StoryOpening() {
 function StoryConclusion() {
 	return <>
 		<Conclusion />
-		<Par>Purpose: Connect the exercise findings.</Par>
-		<Par>{'Goal: Locate requests worth reconciling without claiming payments or theft.'}</Par>
+		{/* Purpose: Connect the exercise findings. */}
+		{/* Goal: Locate requests worth reconciling without claiming payments or theft. */}
 		<SpeechBox person="caesar"><Par>{'We have entries to take back to the department. I’m still allowing for bookkeeping mistakes, but the concerns deserve an answer.'}</Par></SpeechBox>
 	</>
 }

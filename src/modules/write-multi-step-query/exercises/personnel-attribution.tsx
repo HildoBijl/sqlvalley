@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-multi-step-query-personnel-attribution',
+	exerciseId: 'personnel-attribution',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Attribute the staff-facing record changes.</Par>
-			<Par>Goal: Require a repeated salary discrepancy and separate location corroboration.</Par>
+			{/* Purpose: Attribute the staff-facing record changes. */}
+			{/* Goal: Require a repeated salary discrepancy and separate location corroboration. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Require a repeated salary discrepancy and separate location corroboration.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Require a repeated salary discrepancy and separate location corroboration. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

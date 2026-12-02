@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-aggregate-columns-quarter-totals',
+	exerciseId: 'quarter-totals',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Summarize category-quarter records.</Par>
-			<Par>Goal: Aggregate comparable fields while retaining reporting periods.</Par>
+			{/* Purpose: Summarize category-quarter records. */}
+			{/* Goal: Aggregate comparable fields while retaining reporting periods. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Aggregate comparable fields while retaining reporting periods.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Aggregate comparable fields while retaining reporting periods. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

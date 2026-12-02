@@ -6,13 +6,13 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve all departments ordered by budget ASC, with unknown budgets last, then department ID ascending.',
+		problem: 'Retrieve all departments ordered by budget, smallest first, with unknown budgets last, then department ID ascending.',
 		query: 'SELECT * FROM departments ORDER BY budget ASC NULLS LAST, d_id ASC',
 		evidence: 'The requested internal report uses smallest budgets first.',
 		payoff: 'That is the ordering I needed for the internal brief. I’ll take the report from here.',
 	},
 	{
-		problem: 'Retrieve all departments ordered by budget DESC, with unknown budgets last, then department ID ascending.',
+		problem: 'Retrieve all departments ordered by budget, largest first, with unknown budgets last, then department ID ascending.',
 		query: 'SELECT * FROM departments ORDER BY budget DESC NULLS LAST, d_id ASC',
 		evidence: 'The requested internal report uses largest budgets first.',
 		payoff: 'That is the ordering I needed for the internal brief. I’ll take the report from here.',
@@ -20,7 +20,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-sort-and-limit-rows-budgets',
+	exerciseId: 'budgets',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -28,18 +28,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualRowOrder:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Prepare a ranked department report.</Par>
-			<Par>Goal: Return the requested order with deterministic ties.</Par>
+			{/* Purpose: Prepare a ranked department report. */}
+			{/* Goal: Return the requested order with deterministic ties. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Return the requested order with deterministic ties.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Return the requested order with deterministic ties. */}
 			<SpeechBox person="wheatley"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

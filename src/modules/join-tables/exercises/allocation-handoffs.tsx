@@ -26,7 +26,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-join-tables-allocation-handoffs',
+	exerciseId: 'allocation-handoffs',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Inspect departmental handoffs for affected staff.</Par>
-			<Par>Goal: Preserve staff who have no allocation through an outer join.</Par>
+			{/* Purpose: Inspect departmental handoffs for affected staff. */}
+			{/* Goal: Preserve staff who have no allocation through an outer join. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Preserve staff who have no allocation through an outer join.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Preserve staff who have no allocation through an outer join. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

@@ -8,25 +8,25 @@ const variants = [
 	{
 		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
 		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
-		evidence: 'The approved leave for Noah Chen, employee 72738553, starting 2024-01-22, was SICK_LEAVE. Staff say it has been treated differently.',
+		evidence: 'Noah Chen (employee 72738553) had sick leave approved from January 22, 2024. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records PTO, unlike the approval’s SICK_LEAVE. We have a specific discrepancy to follow up.',
 	},
 	{
 		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
 		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
-		evidence: 'The approved leave for Priya Desai, employee 47132966, starting 2023-12-11, was PTO. Staff say it has been treated differently.',
+		evidence: 'Priya Desai (employee 47132966) had PTO approved from December 11, 2023. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records SICK_LEAVE, unlike the approval’s PTO. We have a specific discrepancy to follow up.',
 	},
 	{
 		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
 		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
-		evidence: 'The approved leave for Aisha Patel, employee 69733054, starting 2024-04-22, was SICK_LEAVE. Staff say it has been treated differently.',
+		evidence: 'Aisha Patel (employee 69733054) had sick leave approved from April 22, 2024. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records PTO, unlike the approval’s SICK_LEAVE. We have a specific discrepancy to follow up.',
 	},
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-choose-columns-leave-fields',
+	exerciseId: 'leave-fields',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -34,18 +34,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Prepare a leave handoff with clear field names.</Par>
-			<Par>Goal: Compare a stored status with an independently approved leave request.</Par>
+			{/* Purpose: Prepare a leave handoff with clear field names. */}
+			{/* Goal: Compare a stored status with an independently approved leave request. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Compare a stored status with an independently approved leave request.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Compare a stored status with an independently approved leave request. */}
 			<SpeechBox person="paris"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

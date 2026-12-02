@@ -2,7 +2,7 @@ import { type TableKey, databaseSource as baselineSource } from '@sqlvalley/mock
 import type { DatabaseSource } from '@sqlvalley/sql/databaseProvider'
 
 import previewRows from './storyPreviewRows.json'
-import { expenseCases, personnelCases, performanceCases, saleCases, sqlLiteral } from './storyCases'
+import { expenseCases, personnelCases, performanceCases, routineExpenseRows, saleCases, sqlLiteral } from './storyCases'
 
 export type StoryTableKey = TableKey | 'recordChanges'
 export const storyTableKeys: readonly StoryTableKey[] = [...baselineSource.tableKeys, 'recordChanges']
@@ -56,9 +56,12 @@ function buildOverlaySql(tables: readonly string[], size: string) {
 	}
 	if (has('contracts')) for (const item of personnelCases) statements.push(`UPDATE contracts SET status = ${sqlLiteral(item.recordedLeave)} WHERE e_id = ${item.id} AND start_date = ${sqlLiteral(item.leaveStart)}`)
 	if (has('allocations')) statements.push('DELETE FROM allocations WHERE e_id = 72738553')
-	if (has('expenses')) for (const item of expenseCases) {
-		statements.push(`INSERT INTO expenses VALUES (${item.originalId}, ${item.amount}, ${item.department}, ${sqlLiteral(item.description)}, ${sqlLiteral(item.firstDate)}, ${item.requester}, ${item.approver})`)
-		statements.push(`INSERT INTO expenses VALUES (${item.duplicateId}, ${item.amount}, ${item.department}, ${sqlLiteral(item.description)}, ${sqlLiteral(item.secondDate)}, ${item.requester}, ${item.duplicateId === 509904 ? 'NULL' : '23121126'})`)
+	if (has('expenses')) {
+		for (const item of expenseCases) {
+			statements.push(`INSERT INTO expenses VALUES (${item.originalId}, ${item.amount}, ${item.department}, ${sqlLiteral(item.description)}, ${sqlLiteral(item.firstDate)}, ${item.requester}, ${item.approver})`)
+			statements.push(`INSERT INTO expenses VALUES (${item.duplicateId}, ${item.amount}, ${item.department}, ${sqlLiteral(item.description)}, ${sqlLiteral(item.secondDate)}, ${item.requester}, ${item.duplicateId === 509904 ? 'NULL' : '23121126'})`)
+		}
+		for (const row of routineExpenseRows) statements.push(`INSERT INTO expenses VALUES (${row.map(sqlLiteral).join(', ')})`)
 	}
 	if (has('transactions')) for (const item of saleCases) statements.push(`UPDATE transactions SET price = ${item.recordedPrice} WHERE t_id = ${item.id}`)
 	if (has('transactions')) statements.push("INSERT INTO transactions VALUES (25043099, 'sabrina.shah', 'harper7', 100264, '2025-04-30 19:00:00', NULL, NULL, 'PENDING')")

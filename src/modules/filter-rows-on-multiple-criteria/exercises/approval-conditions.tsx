@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-filter-rows-on-multiple-criteria-approval-conditions',
+	exerciseId: 'approval-conditions',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Inspect exceptional authorization fields.</Par>
-			<Par>Goal: Combine grouped alternatives, negation and NULL tests.</Par>
+			{/* Purpose: Inspect exceptional authorization fields. */}
+			{/* Goal: Combine grouped alternatives, negation and NULL tests. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Combine grouped alternatives, negation and NULL tests.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Combine grouped alternatives, negation and NULL tests. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

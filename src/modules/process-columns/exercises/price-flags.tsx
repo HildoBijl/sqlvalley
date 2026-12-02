@@ -32,7 +32,7 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-process-columns-price-flags',
+	exerciseId: 'price-flags',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
@@ -40,18 +40,15 @@ export default defineSQLMonoExercise({
 		comparisonOptions: {requireEqualColumnNames:true},
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Flag recorded values for follow-up.</Par>
-			<Par>Goal: Handle conditions and missing source values explicitly.</Par>
+			{/* Purpose: Flag recorded values for follow-up. */}
+			{/* Goal: Handle conditions and missing source values explicitly. */}
 			<SpeechBox person="bob"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Handle conditions and missing source values explicitly.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Handle conditions and missing source values explicitly. */}
 			<SpeechBox person="bob"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

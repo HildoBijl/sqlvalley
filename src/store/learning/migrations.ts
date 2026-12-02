@@ -1,7 +1,7 @@
 import { asRecord, runMigrations } from '../infrastructure'
 import type { PersistedLearning } from './persistence'
 
-export const LEARNING_STORAGE_VERSION = 11
+export const LEARNING_STORAGE_VERSION = 12
 
 // Migrations: index i transforms payload from version i to i+1.
 const MIGRATIONS: Array<(state: PersistedLearning) => PersistedLearning> = [
@@ -236,6 +236,23 @@ const MIGRATIONS: Array<(state: PersistedLearning) => PersistedLearning> = [
 			const module = asRecord(moduleValue)
 			if (module.moduleType !== 'skill' && !('exerciseHistory' in module)) return [moduleId, module]
 			return [moduleId, { ...module, exerciseHistory: [] }]
+		}))
+		return { ...state, modules: migratedModules as PersistedLearning['modules'] }
+	},
+	// v11 -> v12: use the exercise file names as IDs within each module.
+	state => {
+		const modules = asRecord(asRecord(state).modules)
+		const migratedModules = Object.fromEntries(Object.entries(modules).map(([moduleId, moduleValue]) => {
+			const module = asRecord(moduleValue)
+			if (module.moduleType !== 'skill' || !Array.isArray(module.exerciseHistory)) return [moduleId, module]
+			const prefix = `story-${moduleId}-`
+			const exerciseHistory = module.exerciseHistory.map(value => {
+				const instance = asRecord(value)
+				const { exerciseId } = instance
+				if (typeof exerciseId !== 'string' || !exerciseId.startsWith(prefix)) return instance
+				return { ...instance, exerciseId: exerciseId.slice(prefix.length) }
+			})
+			return [moduleId, { ...module, exerciseHistory }]
 		}))
 		return { ...state, modules: migratedModules as PersistedLearning['modules'] }
 	},

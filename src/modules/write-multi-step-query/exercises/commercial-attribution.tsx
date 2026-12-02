@@ -26,25 +26,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-write-multi-step-query-commercial-attribution',
+	exerciseId: 'commercial-attribution',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Attribute the commercial manipulation using multiple independent links.</Par>
-			<Par>Goal: Identify an actor only after corroborating current deals and quarterly records.</Par>
+			{/* Purpose: Attribute the commercial manipulation using multiple independent links. */}
+			{/* Goal: Identify an actor only after corroborating current deals and quarterly records. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Identify an actor only after corroborating current deals and quarterly records.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Identify an actor only after corroborating current deals and quarterly records. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>

@@ -32,25 +32,22 @@ const variants = [
 ] as const
 
 export default defineSQLMonoExercise({
-	exerciseId: 'story-filter-rows-descriptions',
+	exerciseId: 'descriptions',
 	definition: {
 		metadata: { version: 1 },
 		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
 		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
 	},
 	component: {
-		Problem: ({ parameters }) => <>
-			<Par>{variants[parameters.variant].problem}</Par>
-			<Par>{variants[parameters.variant].evidence}</Par>
-		</>,
+		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
 		Prompt: ({ parameters }) => <>
-			<Par>Purpose: Find a request that staff cannot reconcile.</Par>
-			<Par>Goal: Use description patterns or unknown approvals as leads.</Par>
+			{/* Purpose: Find a request that staff cannot reconcile. */}
+			{/* Goal: Use description patterns or unknown approvals as leads. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
 		</>,
 		Payoff: ({ parameters }) => <>
-			<Par>Purpose: Interpret the investigation’s result.</Par>
-			<Par>Goal: Use description patterns or unknown approvals as leads.</Par>
+			{/* Purpose: Interpret the investigation’s result. */}
+			{/* Goal: Use description patterns or unknown approvals as leads. */}
 			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
 		</>,
 		Solution: ({ parameters }) => <>
