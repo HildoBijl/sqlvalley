@@ -1,9 +1,12 @@
 # Navigation
 
-Navigation combines curriculum, learning components, and application state into pages. Only the router is exported through `@/navigation`.
+Navigation combines curriculum, learning components, and application state into pages. The router and `ModuleLink` are exported through `@/navigation`.
+
+Module content imports `ModuleLink` from `@/navigation`. Use `<ModuleLink moduleId="database-keys" />` for a link labeled with the module's title, or provide children for custom text. The component uses the central module path builder.
 
 - `router.tsx`: routes and error/not-found pages.
 - `paths.ts`: learning overview paths and labels, plus module URL construction.
+- `ModuleLink.tsx`: module links for lesson content.
 - `useLearningNavigationContext.ts`: shared tree-history selection and return destinations.
 - `layout`: the header, settings menu, and outlet loading/error boundaries.
 - `pages`: the home page and one skill-tree overview page configured by tree ID.
@@ -12,6 +15,8 @@ Navigation combines curriculum, learning components, and application state into 
 `/module/:moduleId` is the route for both concepts and skills. `ModulePage` validates the ID and supplies the module provider, loading boundary, and container, and renders the shared content component. Module type and available content determine practice, the header icon, progress, and completion behavior. Data Explorer remains skill-only. The old `/concept/...` and `/skill/...` routes have no redirects. Stateful module pages are keyed by ID so completion dialogs reset when navigating to another module. Tab selection uses only available tabs, with precedence URL ? stored preference ? default; unrelated query parameters are preserved. Interactive exercise availability is loaded before selecting tabs.
 
 Curriculum owns tree layouts and follow-up module selection. Learning owns reusable presentation; navigation supplies content, progress, and callbacks. Video tabs remain commented out until video content is introduced.
+
+Module tab selections add browser history entries, so Back and Forward revisit tabs. Automatic default-tab selection and URL corrections replace the current entry. Tabs have URLs that preserve unrelated query parameters and the hash, allowing Ctrl/Cmd-click and middle-click to open a tab separately.
 
 The retired playground prototype and its route have been removed.
 
