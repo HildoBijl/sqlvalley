@@ -6,20 +6,38 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve transaction ID, product name, price and estimated value as estimated_value for COMPLETED transactions in category PAINTING whose price is less than half the product’s estimated value.',
-		query: 'SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value FROM transactions AS t JOIN products AS p ON p.p_id = t.prod_id WHERE t.status = \'COMPLETED\' AND p.category = \'PAINTING\' AND t.price < p.est_value * 0.5',
+		problem: 'Retrieve the transaction ID, product name, price and estimated value as estimated_value for "COMPLETED" transactions in category "PAINTING" whose price is less than half the product’s estimated value.',
+		query: `SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value
+FROM transactions AS t
+JOIN products AS p
+	ON p.p_id = t.prod_id
+WHERE t.status = 'COMPLETED'
+	AND p.category = 'PAINTING'
+	AND t.price < p.est_value * 0.5`,
 		evidence: 'This confidential report compares stored sale values and current estimates. Neither a low recorded value nor a client relationship proves criminality.',
 		payoff: 'Those are the recorded asset-and-deal relationships I needed. The estimate is a screening reference, not evidence that a client did anything wrong.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product name, price and estimated value as estimated_value for COMPLETED transactions in category CERAMIC whose price is less than half the product’s estimated value.',
-		query: 'SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value FROM transactions AS t JOIN products AS p ON p.p_id = t.prod_id WHERE t.status = \'COMPLETED\' AND p.category = \'CERAMIC\' AND t.price < p.est_value * 0.5',
+		problem: 'Retrieve the transaction ID, product name, price and estimated value as estimated_value for "COMPLETED" transactions in category "CERAMIC" whose price is less than half the product’s estimated value.',
+		query: `SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value
+FROM transactions AS t
+JOIN products AS p
+	ON p.p_id = t.prod_id
+WHERE t.status = 'COMPLETED'
+	AND p.category = 'CERAMIC'
+	AND t.price < p.est_value * 0.5`,
 		evidence: 'This confidential report compares stored sale values and current estimates. Neither a low recorded value nor a client relationship proves criminality.',
 		payoff: 'Those are the recorded asset-and-deal relationships I needed. The estimate is a screening reference, not evidence that a client did anything wrong.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product name, price and estimated value as estimated_value for COMPLETED transactions in category HISTORIC_OBJECT whose price is less than half the product’s estimated value.',
-		query: 'SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value FROM transactions AS t JOIN products AS p ON p.p_id = t.prod_id WHERE t.status = \'COMPLETED\' AND p.category = \'HISTORIC_OBJECT\' AND t.price < p.est_value * 0.5',
+		problem: 'Retrieve the transaction ID, product name, price and estimated value as estimated_value for "COMPLETED" transactions in category "HISTORIC_OBJECT" whose price is less than half the product’s estimated value.',
+		query: `SELECT t.t_id, p.name, t.price, p.est_value AS estimated_value
+FROM transactions AS t
+JOIN products AS p
+	ON p.p_id = t.prod_id
+WHERE t.status = 'COMPLETED'
+	AND p.category = 'HISTORIC_OBJECT'
+	AND t.price < p.est_value * 0.5`,
 		evidence: 'This confidential report compares stored sale values and current estimates. Neither a low recorded value nor a client relationship proves criminality.',
 		payoff: 'Those are the recorded asset-and-deal relationships I needed. The estimate is a screening reference, not evidence that a client did anything wrong.',
 	},

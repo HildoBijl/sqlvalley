@@ -6,20 +6,35 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'For fiscal year 2025 Q1 retrieve category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 50000.',
-		query: 'SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall FROM quarterly_performance WHERE fiscal_year = 2025 AND quarter = \'Q1\' GROUP BY category HAVING SUM(operating_expenses) - SUM(revenue) > 50000',
+		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 50000.',
+		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
+FROM quarterly_performance
+WHERE fiscal_year = 2025
+	AND quarter = 'Q1'
+GROUP BY category
+HAVING SUM(operating_expenses) - SUM(revenue) > 50000`,
 		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
 		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
 	},
 	{
-		problem: 'For fiscal year 2025 Q1 retrieve category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 100000.',
-		query: 'SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall FROM quarterly_performance WHERE fiscal_year = 2025 AND quarter = \'Q1\' GROUP BY category HAVING SUM(operating_expenses) - SUM(revenue) > 100000',
+		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 100000.',
+		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
+FROM quarterly_performance
+WHERE fiscal_year = 2025
+	AND quarter = 'Q1'
+GROUP BY category
+HAVING SUM(operating_expenses) - SUM(revenue) > 100000`,
 		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
 		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
 	},
 	{
-		problem: 'For fiscal year 2025 Q1 retrieve category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 200000.',
-		query: 'SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall FROM quarterly_performance WHERE fiscal_year = 2025 AND quarter = \'Q1\' GROUP BY category HAVING SUM(operating_expenses) - SUM(revenue) > 200000',
+		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 200000.',
+		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
+FROM quarterly_performance
+WHERE fiscal_year = 2025
+	AND quarter = 'Q1'
+GROUP BY category
+HAVING SUM(operating_expenses) - SUM(revenue) > 200000`,
 		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
 		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
 	},

@@ -6,20 +6,32 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve transaction ID, product ID and price for COMPLETED transactions priced below 139500, ordered by price ascending and transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND price < 139500 ORDER BY price ASC, t_id ASC',
+		problem: 'Retrieve the transaction ID, product ID and price for "COMPLETED" transactions priced below 139500, ordered by price ascending and transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 139500
+ORDER BY price ASC, t_id ASC`,
 		evidence: 'Commercial staff queried the recorded outcome of transaction 25031001. This threshold locates low recorded deals rather than defining a financial loss.',
 		payoff: 'Transaction 25031001 appears among the low recorded deals. This extract does not establish that the underlying sale really closed at that price.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product ID and price for COMPLETED transactions priced below 186500, ordered by price ascending and transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND price < 186500 ORDER BY price ASC, t_id ASC',
+		problem: 'Retrieve the transaction ID, product ID and price for "COMPLETED" transactions priced below 186500, ordered by price ascending and transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 186500
+ORDER BY price ASC, t_id ASC`,
 		evidence: 'Commercial staff queried the recorded outcome of transaction 25031204. This threshold locates low recorded deals rather than defining a financial loss.',
 		payoff: 'Transaction 25031204 appears among the low recorded deals. This extract does not establish that the underlying sale really closed at that price.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product ID and price for COMPLETED transactions priced below 386100, ordered by price ascending and transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND price < 386100 ORDER BY price ASC, t_id ASC',
+		problem: 'Retrieve the transaction ID, product ID and price for "COMPLETED" transactions priced below 386100, ordered by price ascending and transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 386100
+ORDER BY price ASC, t_id ASC`,
 		evidence: 'Commercial staff queried the recorded outcome of transaction 25041119. This threshold locates low recorded deals rather than defining a financial loss.',
 		payoff: 'Transaction 25041119 appears among the low recorded deals. This extract does not establish that the underlying sale really closed at that price.',
 	},

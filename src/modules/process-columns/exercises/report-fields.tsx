@@ -6,20 +6,23 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'For every transaction retrieve ID, price and the year and month as YYYY-MM, naming the processed column transaction_month.',
-		query: 'SELECT t_id, price, SUBSTR(date_time, 1, 7) AS transaction_month FROM transactions',
+		problem: 'For every transaction retrieve the ID, price and the year and month as YYYY-MM, naming the processed column transaction_month.',
+		query: `SELECT t_id, price, SUBSTR(date_time, 1, 7) AS transaction_month
+FROM transactions`,
 		evidence: 'I’m preparing a monthly sales report. Could you put the reporting month beside each recorded price so I can check the figures against the monthly statements?',
 		payoff: 'The additional field makes the report readable. The recorded prices still need independent verification before we infer a trend.',
 	},
 	{
-		problem: 'For every transaction retrieve ID, price and the status in lowercase, naming the processed column status_label.',
-		query: 'SELECT t_id, price, LOWER(status) AS status_label FROM transactions',
+		problem: 'For every transaction retrieve the ID, price and the status in lowercase, naming the processed column status_label.',
+		query: `SELECT t_id, price, LOWER(status) AS status_label
+FROM transactions`,
 		evidence: 'I’m sending a sales extract to the reporting team. Their template uses lowercase status labels, and I want it to match the rest of the report.',
 		payoff: 'The additional field makes the report readable. The recorded prices still need independent verification before we infer a trend.',
 	},
 	{
-		problem: 'For every transaction retrieve ID, price and the transaction year as text, naming the processed column transaction_year.',
-		query: 'SELECT t_id, price, STRFTIME(\'%Y\', date_time) AS transaction_year FROM transactions',
+		problem: 'For every transaction retrieve the ID, price and the transaction year as text, naming the processed column transaction_year.',
+		query: `SELECT t_id, price, STRFTIME('%Y', date_time) AS transaction_year
+FROM transactions`,
 		evidence: 'I’m comparing sales extracts from different years. Could you put the reporting year beside each recorded price?',
 		payoff: 'The additional field makes the report readable. The recorded prices still need independent verification before we infer a trend.',
 	},

@@ -6,20 +6,32 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve all expenses for department 2200 dated from 2025-02-03 through 2025-02-21, inclusive.',
-		query: 'SELECT * FROM expenses WHERE d_id = 2200 AND date >= \'2025-02-03\' AND date <= \'2025-02-21\'',
+		problem: 'Retrieve all expenses for department 2200 dated from "2025-02-03" through "2025-02-21", inclusive.',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 2200
+	AND date >= '2025-02-03'
+	AND date <= '2025-02-21'`,
 		evidence: 'The department retained one invoice for Database support - invoice LS-184. These dates bracket the disputed reporting period.',
 		payoff: 'Both same-reference requests appear in the selected period. That is a reconciliation problem; these rows alone do not prove that either request was paid.',
 	},
 	{
-		problem: 'Retrieve all expenses for department 4100 dated from 2025-03-03 through 2025-03-21, inclusive.',
-		query: 'SELECT * FROM expenses WHERE d_id = 4100 AND date >= \'2025-03-03\' AND date <= \'2025-03-21\'',
+		problem: 'Retrieve all expenses for department 4100 dated from "2025-03-03" through "2025-03-21", inclusive.',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 4100
+	AND date >= '2025-03-03'
+	AND date <= '2025-03-21'`,
 		evidence: 'The department retained one invoice for Provenance services - invoice LS-227. These dates bracket the disputed reporting period.',
 		payoff: 'Both same-reference requests appear in the selected period. That is a reconciliation problem; these rows alone do not prove that either request was paid.',
 	},
 	{
-		problem: 'Retrieve all expenses for department 2100 dated from 2025-04-02 through 2025-04-11, inclusive.',
-		query: 'SELECT * FROM expenses WHERE d_id = 2100 AND date >= \'2025-04-02\' AND date <= \'2025-04-11\'',
+		problem: 'Retrieve all expenses for department 2100 dated from "2025-04-02" through "2025-04-11", inclusive.',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 2100
+	AND date >= '2025-04-02'
+	AND date <= '2025-04-11'`,
 		evidence: 'The department retained one invoice for Platform support - invoice LS-316. These dates bracket the disputed reporting period.',
 		payoff: 'Both same-reference requests appear in the selected period. That is a reconciliation problem; these rows alone do not prove that either request was paid.',
 	},

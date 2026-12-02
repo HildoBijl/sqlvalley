@@ -6,26 +6,34 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve all expenses whose description contains invoice LS-184.',
-		query: 'SELECT * FROM expenses WHERE description LIKE \'%invoice LS-184%\'',
+		problem: 'Retrieve all expenses whose description contains "invoice LS-184".',
+		query: `SELECT *
+FROM expenses
+WHERE description LIKE '%invoice LS-184%'`,
 		evidence: 'The department retained one supplier invoice for Database support - invoice LS-184, but its spending report is difficult to reconcile.',
 		payoff: 'The matching request rows let us compare dates, amounts and approval fields. Repeated descriptions need checking; they do not prove money moved.',
 	},
 	{
-		problem: 'Retrieve all expenses whose description contains invoice LS-227.',
-		query: 'SELECT * FROM expenses WHERE description LIKE \'%invoice LS-227%\'',
+		problem: 'Retrieve all expenses whose description contains "invoice LS-227".',
+		query: `SELECT *
+FROM expenses
+WHERE description LIKE '%invoice LS-227%'`,
 		evidence: 'The department retained one supplier invoice for Provenance services - invoice LS-227, but its spending report is difficult to reconcile.',
 		payoff: 'The matching request rows let us compare dates, amounts and approval fields. Repeated descriptions need checking; they do not prove money moved.',
 	},
 	{
-		problem: 'Retrieve all expenses whose description contains invoice LS-316.',
-		query: 'SELECT * FROM expenses WHERE description LIKE \'%invoice LS-316%\'',
+		problem: 'Retrieve all expenses whose description contains "invoice LS-316".',
+		query: `SELECT *
+FROM expenses
+WHERE description LIKE '%invoice LS-316%'`,
 		evidence: 'The department retained one supplier invoice for Platform support - invoice LS-316, but its spending report is difficult to reconcile.',
 		payoff: 'The matching request rows let us compare dates, amounts and approval fields. Repeated descriptions need checking; they do not prove money moved.',
 	},
 	{
 		problem: 'Retrieve all expenses whose approver is unknown.',
-		query: 'SELECT * FROM expenses WHERE approved_by IS NULL',
+		query: `SELECT *
+FROM expenses
+WHERE approved_by IS NULL`,
 		evidence: 'Staff following up a purchase cannot find its expected approval. An unknown approval is a review lead rather than proof of misconduct.',
 		payoff: 'These are the entries with an unknown approver, including the disputed request. We still need the source authorization.',
 	},

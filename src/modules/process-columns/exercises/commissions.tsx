@@ -7,25 +7,29 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'For every transaction retrieve its ID, price and 5% of price rounded to two decimals as estimated_commission.',
-		query: 'SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_commission FROM transactions',
+		query: `SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_commission
+FROM transactions`,
 		evidence: 'The 5% rate is an explicit hypothetical assumption. The report includes all transaction statuses and is not a record of fees earned.',
 		payoff: 'The estimates follow from the recorded prices. We should verify those prices before treating this as actual commercial performance.',
 	},
 	{
 		problem: 'For every transaction retrieve its ID, price and 8% of price rounded to two decimals as estimated_commission.',
-		query: 'SELECT t_id, price, ROUND(price * 0.08, 2) AS estimated_commission FROM transactions',
+		query: `SELECT t_id, price, ROUND(price * 0.08, 2) AS estimated_commission
+FROM transactions`,
 		evidence: 'The 8% rate is an explicit hypothetical assumption. The report includes all transaction statuses and is not a record of fees earned.',
 		payoff: 'The estimates follow from the recorded prices. We should verify those prices before treating this as actual commercial performance.',
 	},
 	{
 		problem: 'For every transaction retrieve its ID, price and 10% of price rounded to two decimals as estimated_commission.',
-		query: 'SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_commission FROM transactions',
+		query: `SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_commission
+FROM transactions`,
 		evidence: 'The 10% rate is an explicit hypothetical assumption. The report includes all transaction statuses and is not a record of fees earned.',
 		payoff: 'The estimates follow from the recorded prices. We should verify those prices before treating this as actual commercial performance.',
 	},
 	{
 		problem: 'For every transaction retrieve its ID, price and 12% of price rounded to two decimals as estimated_commission.',
-		query: 'SELECT t_id, price, ROUND(price * 0.12, 2) AS estimated_commission FROM transactions',
+		query: `SELECT t_id, price, ROUND(price * 0.12, 2) AS estimated_commission
+FROM transactions`,
 		evidence: 'The 12% rate is an explicit hypothetical assumption. The report includes all transaction statuses and is not a record of fees earned.',
 		payoff: 'The estimates follow from the recorded prices. We should verify those prices before treating this as actual commercial performance.',
 	},

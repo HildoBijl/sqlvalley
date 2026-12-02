@@ -6,20 +6,26 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve employee ID, position, start date, end date and status for contracts whose status is PTO.',
-		query: 'SELECT e_id, position, start_date, end_date, status FROM contracts WHERE status = \'PTO\'',
+		problem: 'Retrieve the employee ID, position, start date, end date and status for contracts whose status is "PTO".',
+		query: `SELECT e_id, position, start_date, end_date, status
+FROM contracts
+WHERE status = 'PTO'`,
 		evidence: 'Noah Chen, employee 72738553, supplied approval for SICK_LEAVE starting 2024-01-22, but staff reported PTO.',
 		payoff: 'The selected rows include that leave record classified as PTO. A legitimate overlapping employment row is not itself an error.',
 	},
 	{
-		problem: 'Retrieve employee ID, position, start date, end date and status for contracts whose status is SICK_LEAVE.',
-		query: 'SELECT e_id, position, start_date, end_date, status FROM contracts WHERE status = \'SICK_LEAVE\'',
+		problem: 'Retrieve the employee ID, position, start date, end date and status for contracts whose status is "SICK_LEAVE".',
+		query: `SELECT e_id, position, start_date, end_date, status
+FROM contracts
+WHERE status = 'SICK_LEAVE'`,
 		evidence: 'Priya Desai, employee 47132966, supplied approval for PTO starting 2023-12-11, but staff reported SICK_LEAVE.',
 		payoff: 'The selected rows include that leave record classified as SICK_LEAVE. A legitimate overlapping employment row is not itself an error.',
 	},
 	{
-		problem: 'Retrieve employee ID, position, start date, end date and status for contracts whose status is PTO.',
-		query: 'SELECT e_id, position, start_date, end_date, status FROM contracts WHERE status = \'PTO\'',
+		problem: 'Retrieve the employee ID, position, start date, end date and status for contracts whose status is "PTO".',
+		query: `SELECT e_id, position, start_date, end_date, status
+FROM contracts
+WHERE status = 'PTO'`,
 		evidence: 'Aisha Patel, employee 69733054, supplied approval for SICK_LEAVE starting 2024-04-22, but staff reported PTO.',
 		payoff: 'The selected rows include that leave record classified as PTO. A legitimate overlapping employment row is not itself an error.',
 	},

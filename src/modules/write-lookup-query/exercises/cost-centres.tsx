@@ -6,20 +6,41 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve department ID and name for departments with at least one expense whose description is exactly Database support - invoice LS-184.',
-		query: 'SELECT d_id, d_name FROM departments AS d WHERE EXISTS (SELECT 1 FROM expenses AS x WHERE x.d_id = d.d_id AND x.description = \'Database support - invoice LS-184\')',
+		problem: 'Retrieve the department ID and name for departments with at least one expense whose description is exactly "Database support - invoice LS-184".',
+		query: `SELECT d_id, d_name
+FROM departments AS d
+WHERE EXISTS (
+	SELECT 1
+	FROM expenses AS x
+	WHERE x.d_id = d.d_id
+		AND x.description = 'Database support - invoice LS-184'
+)`,
 		evidence: 'The budget holder needs the recorded cost centre before comparing request entries with retained purchase paperwork.',
 		payoff: 'This identifies the cost centre charged in the request list. A department reference does not establish who entered or received money from a request.',
 	},
 	{
-		problem: 'Retrieve department ID and name for departments with at least one expense whose description is exactly Provenance services - invoice LS-227.',
-		query: 'SELECT d_id, d_name FROM departments AS d WHERE EXISTS (SELECT 1 FROM expenses AS x WHERE x.d_id = d.d_id AND x.description = \'Provenance services - invoice LS-227\')',
+		problem: 'Retrieve the department ID and name for departments with at least one expense whose description is exactly "Provenance services - invoice LS-227".',
+		query: `SELECT d_id, d_name
+FROM departments AS d
+WHERE EXISTS (
+	SELECT 1
+	FROM expenses AS x
+	WHERE x.d_id = d.d_id
+		AND x.description = 'Provenance services - invoice LS-227'
+)`,
 		evidence: 'The budget holder needs the recorded cost centre before comparing request entries with retained purchase paperwork.',
 		payoff: 'This identifies the cost centre charged in the request list. A department reference does not establish who entered or received money from a request.',
 	},
 	{
-		problem: 'Retrieve department ID and name for departments with at least one expense whose description is exactly Platform support - invoice LS-316.',
-		query: 'SELECT d_id, d_name FROM departments AS d WHERE EXISTS (SELECT 1 FROM expenses AS x WHERE x.d_id = d.d_id AND x.description = \'Platform support - invoice LS-316\')',
+		problem: 'Retrieve the department ID and name for departments with at least one expense whose description is exactly "Platform support - invoice LS-316".',
+		query: `SELECT d_id, d_name
+FROM departments AS d
+WHERE EXISTS (
+	SELECT 1
+	FROM expenses AS x
+	WHERE x.d_id = d.d_id
+		AND x.description = 'Platform support - invoice LS-316'
+)`,
 		evidence: 'The budget holder needs the recorded cost centre before comparing request entries with retained purchase paperwork.',
 		payoff: 'This identifies the cost centre charged in the request list. A department reference does not establish who entered or received money from a request.',
 	},

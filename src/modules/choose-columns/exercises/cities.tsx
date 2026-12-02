@@ -7,19 +7,22 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve every distinct city recorded in the employee directory.',
-		query: 'SELECT DISTINCT city FROM employees',
+		query: `SELECT DISTINCT city
+FROM employees`,
 		evidence: 'Noah Chen supplied a verified travel claim based in San Jose, CA, but the processing notice used New York, NY.',
 		payoff: 'New York, NY appears in the directory. This could explain the travel-processing result; the distinct list alone does not identify an employee or editor.',
 	},
 	{
 		problem: 'Retrieve every distinct city recorded in the employee directory.',
-		query: 'SELECT DISTINCT city FROM employees',
+		query: `SELECT DISTINCT city
+FROM employees`,
 		evidence: 'Priya Desai supplied a verified travel claim based in Fremont, CA, but the processing notice used Boston, MA.',
 		payoff: 'Boston, MA appears in the directory. This could explain the travel-processing result; the distinct list alone does not identify an employee or editor.',
 	},
 	{
 		problem: 'Retrieve every distinct city recorded in the employee directory.',
-		query: 'SELECT DISTINCT city FROM employees',
+		query: `SELECT DISTINCT city
+FROM employees`,
 		evidence: 'Aisha Patel supplied a verified travel claim based in Palo Alto, CA, but the processing notice used Miami, FL.',
 		payoff: 'Miami, FL appears in the directory. This could explain the travel-processing result; the distinct list alone does not identify an employee or editor.',
 	},

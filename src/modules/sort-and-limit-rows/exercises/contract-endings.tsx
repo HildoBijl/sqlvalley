@@ -7,19 +7,25 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve all contracts ordered by end date, earliest first, with contracts that have no end date at the end. Break ties by employee ID (lowest first), then start date (earliest first).',
-		query: 'SELECT * FROM contracts ORDER BY end_date ASC NULLS LAST, e_id ASC, start_date ASC',
+		query: `SELECT *
+FROM contracts
+ORDER BY end_date ASC NULLS LAST, e_id ASC, start_date ASC`,
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
 	},
 	{
 		problem: 'Retrieve all contracts ordered by end date, latest first, with contracts that have no end date at the beginning. Break ties by employee ID (lowest first), then start date (earliest first).',
-		query: 'SELECT * FROM contracts ORDER BY end_date DESC NULLS FIRST, e_id ASC, start_date ASC',
+		query: `SELECT *
+FROM contracts
+ORDER BY end_date DESC NULLS FIRST, e_id ASC, start_date ASC`,
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
 	},
 	{
 		problem: 'Retrieve all contracts ordered by end date, earliest first, with contracts that have no end date at the beginning. Break ties by employee ID (lowest first), then start date (earliest first).',
-		query: 'SELECT * FROM contracts ORDER BY end_date ASC NULLS FIRST, e_id ASC, start_date ASC',
+		query: `SELECT *
+FROM contracts
+ORDER BY end_date ASC NULLS FIRST, e_id ASC, start_date ASC`,
 		evidence: 'An open leave row can overlap an open employment row. The request is for ordering, not a classification of who is currently working.',
 		payoff: 'The open-ended and historical rows are arranged as requested. That gives me the internal sequence I needed.',
 	},

@@ -7,19 +7,25 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve all expenses charged to department 2200.',
-		query: 'SELECT * FROM expenses WHERE d_id = 2200',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 2200`,
 		evidence: 'Department 2200 cannot reconcile its budget usage. Its signed supplier paperwork lists one $12,500.00 charge for Database support - invoice LS-184.',
 		payoff: 'The list includes repeated entries for Database support - invoice LS-184. We should reconcile those requests with the supplier paperwork; a request is not a payment.',
 	},
 	{
 		problem: 'Retrieve all expenses charged to department 4100.',
-		query: 'SELECT * FROM expenses WHERE d_id = 4100',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 4100`,
 		evidence: 'Department 4100 cannot reconcile its budget usage. Its signed supplier paperwork lists one $17,600.00 charge for Provenance services - invoice LS-227.',
 		payoff: 'The list includes repeated entries for Provenance services - invoice LS-227. We should reconcile those requests with the supplier paperwork; a request is not a payment.',
 	},
 	{
 		problem: 'Retrieve all expenses charged to department 2100.',
-		query: 'SELECT * FROM expenses WHERE d_id = 2100',
+		query: `SELECT *
+FROM expenses
+WHERE d_id = 2100`,
 		evidence: 'Department 2100 cannot reconcile its budget usage. Its signed supplier paperwork lists one $18,750.00 charge for Platform support - invoice LS-316.',
 		payoff: 'The list includes repeated entries for Platform support - invoice LS-316. We should reconcile those requests with the supplier paperwork; a request is not a payment.',
 	},

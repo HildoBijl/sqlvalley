@@ -6,20 +6,38 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve transaction ID, product ID and price for up to five COMPLETED transactions dated on 2025-03-10, ordered by price ascending with unknowns last, then transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND date_time >= \'2025-03-10\' AND date_time < DATE(\'2025-03-10\', \'+1 day\') ORDER BY price ASC NULLS LAST, t_id ASC LIMIT 5',
+		problem: 'Retrieve the transaction ID, product ID and price for up to five "COMPLETED" transactions dated on "2025-03-10", ordered by price ascending with unknowns last, then transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND date_time >= '2025-03-10'
+	AND date_time < DATE('2025-03-10', '+1 day')
+ORDER BY price ASC NULLS LAST, t_id ASC
+LIMIT 5`,
 		evidence: 'The report concerns the day of questioned transaction 25031001; timestamps include hours, so include the whole day.',
 		payoff: 'This shortlist shows the stored results in the requested window. A selected day is not evidence that the whole business is failing.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product ID and price for up to five COMPLETED transactions dated on 2025-03-12, ordered by price ascending with unknowns last, then transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND date_time >= \'2025-03-12\' AND date_time < DATE(\'2025-03-12\', \'+1 day\') ORDER BY price ASC NULLS LAST, t_id ASC LIMIT 5',
+		problem: 'Retrieve the transaction ID, product ID and price for up to five "COMPLETED" transactions dated on "2025-03-12", ordered by price ascending with unknowns last, then transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND date_time >= '2025-03-12'
+	AND date_time < DATE('2025-03-12', '+1 day')
+ORDER BY price ASC NULLS LAST, t_id ASC
+LIMIT 5`,
 		evidence: 'The report concerns the day of questioned transaction 25031204; timestamps include hours, so include the whole day.',
 		payoff: 'This shortlist shows the stored results in the requested window. A selected day is not evidence that the whole business is failing.',
 	},
 	{
-		problem: 'Retrieve transaction ID, product ID and price for up to five COMPLETED transactions dated on 2025-04-11, ordered by price ascending with unknowns last, then transaction ID ascending.',
-		query: 'SELECT t_id, prod_id, price FROM transactions WHERE status = \'COMPLETED\' AND date_time >= \'2025-04-11\' AND date_time < DATE(\'2025-04-11\', \'+1 day\') ORDER BY price ASC NULLS LAST, t_id ASC LIMIT 5',
+		problem: 'Retrieve the transaction ID, product ID and price for up to five "COMPLETED" transactions dated on "2025-04-11", ordered by price ascending with unknowns last, then transaction ID ascending.',
+		query: `SELECT t_id, prod_id, price
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND date_time >= '2025-04-11'
+	AND date_time < DATE('2025-04-11', '+1 day')
+ORDER BY price ASC NULLS LAST, t_id ASC
+LIMIT 5`,
 		evidence: 'The report concerns the day of questioned transaction 25041119; timestamps include hours, so include the whole day.',
 		payoff: 'This shortlist shows the stored results in the requested window. A selected day is not evidence that the whole business is failing.',
 	},

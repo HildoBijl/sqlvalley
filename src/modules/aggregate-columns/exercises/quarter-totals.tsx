@@ -6,20 +6,26 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'For each fiscal year and quarter retrieve fiscal_year, quarter and the sum of revenue as recorded_revenue.',
-		query: 'SELECT fiscal_year, quarter, SUM(revenue) AS recorded_revenue FROM quarterly_performance GROUP BY fiscal_year, quarter',
+		problem: 'For each fiscal year and quarter retrieve the fiscal_year, quarter and the sum of revenue as recorded_revenue.',
+		query: `SELECT fiscal_year, quarter, SUM(revenue) AS recorded_revenue
+FROM quarterly_performance
+GROUP BY fiscal_year, quarter`,
 		evidence: 'The preview contains fewer categories than the full dataset. Q2 2025 is partial through April 30; activity units changed at the pivot, so do not infer growth from these totals.',
 		payoff: 'These are the stored totals for the selected dataset. They are not independent validation of the business results, and partial periods need their own interpretation.',
 	},
 	{
-		problem: 'For each fiscal year and quarter retrieve fiscal_year, quarter and the sum of operating_expenses as recorded_costs.',
-		query: 'SELECT fiscal_year, quarter, SUM(operating_expenses) AS recorded_costs FROM quarterly_performance GROUP BY fiscal_year, quarter',
+		problem: 'For each fiscal year and quarter retrieve the fiscal_year, quarter and the sum of operating_expenses as recorded_costs.',
+		query: `SELECT fiscal_year, quarter, SUM(operating_expenses) AS recorded_costs
+FROM quarterly_performance
+GROUP BY fiscal_year, quarter`,
 		evidence: 'The preview contains fewer categories than the full dataset. Q2 2025 is partial through April 30; activity units changed at the pivot, so do not infer growth from these totals.',
 		payoff: 'These are the stored totals for the selected dataset. They are not independent validation of the business results, and partial periods need their own interpretation.',
 	},
 	{
-		problem: 'For each fiscal year and quarter retrieve fiscal_year, quarter and the sum of total_transactions as recorded_activity.',
-		query: 'SELECT fiscal_year, quarter, SUM(total_transactions) AS recorded_activity FROM quarterly_performance GROUP BY fiscal_year, quarter',
+		problem: 'For each fiscal year and quarter retrieve the fiscal_year, quarter and the sum of total_transactions as recorded_activity.',
+		query: `SELECT fiscal_year, quarter, SUM(total_transactions) AS recorded_activity
+FROM quarterly_performance
+GROUP BY fiscal_year, quarter`,
 		evidence: 'The preview contains fewer categories than the full dataset. Q2 2025 is partial through April 30; activity units changed at the pivot, so do not infer growth from these totals.',
 		payoff: 'These are the stored totals for the selected dataset. They are not independent validation of the business results, and partial periods need their own interpretation.',
 	},

@@ -6,20 +6,26 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve employee ID, first name, last name and city for employees whose city is New York, NY.',
-		query: 'SELECT e_id, first_name, last_name, city FROM employees WHERE city = \'New York, NY\'',
+		problem: 'Retrieve the employee ID, first name, last name and city for employees whose city is "New York, NY".',
+		query: `SELECT e_id, first_name, last_name, city
+FROM employees
+WHERE city = 'New York, NY'`,
 		evidence: 'Noah Chen supplied a verified claim based in San Jose, CA, but the processing notice used New York, NY.',
 		payoff: 'The directory places Noah Chen in New York, NY. That provides an explanation for the processing discrepancy, but not its author.',
 	},
 	{
-		problem: 'Retrieve employee ID, first name, last name and city for employees whose city is Boston, MA.',
-		query: 'SELECT e_id, first_name, last_name, city FROM employees WHERE city = \'Boston, MA\'',
+		problem: 'Retrieve the employee ID, first name, last name and city for employees whose city is "Boston, MA".',
+		query: `SELECT e_id, first_name, last_name, city
+FROM employees
+WHERE city = 'Boston, MA'`,
 		evidence: 'Priya Desai supplied a verified claim based in Fremont, CA, but the processing notice used Boston, MA.',
 		payoff: 'The directory places Priya Desai in Boston, MA. That provides an explanation for the processing discrepancy, but not its author.',
 	},
 	{
-		problem: 'Retrieve employee ID, first name, last name and city for employees whose city is Miami, FL.',
-		query: 'SELECT e_id, first_name, last_name, city FROM employees WHERE city = \'Miami, FL\'',
+		problem: 'Retrieve the employee ID, first name, last name and city for employees whose city is "Miami, FL".',
+		query: `SELECT e_id, first_name, last_name, city
+FROM employees
+WHERE city = 'Miami, FL'`,
 		evidence: 'Aisha Patel supplied a verified claim based in Palo Alto, CA, but the processing notice used Miami, FL.',
 		payoff: 'The directory places Aisha Patel in Miami, FL. That provides an explanation for the processing discrepancy, but not its author.',
 	},

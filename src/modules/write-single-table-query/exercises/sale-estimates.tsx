@@ -6,38 +6,56 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'For COMPLETED transactions priced below 139500, retrieve transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 139500',
+		problem: 'For "COMPLETED" transactions priced below 139500, retrieve the transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 139500`,
 		evidence: 'Transaction 25031001 was queried by commercial staff. The 5% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},
 	{
-		problem: 'For COMPLETED transactions priced below 139500, retrieve transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 139500',
+		problem: 'For "COMPLETED" transactions priced below 139500, retrieve the transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 139500`,
 		evidence: 'Transaction 25031001 was queried by commercial staff. The 10% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},
 	{
-		problem: 'For COMPLETED transactions priced below 186500, retrieve transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 186500',
+		problem: 'For "COMPLETED" transactions priced below 186500, retrieve the transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 186500`,
 		evidence: 'Transaction 25031204 was queried by commercial staff. The 5% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},
 	{
-		problem: 'For COMPLETED transactions priced below 186500, retrieve transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 186500',
+		problem: 'For "COMPLETED" transactions priced below 186500, retrieve the transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 186500`,
 		evidence: 'Transaction 25031204 was queried by commercial staff. The 10% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},
 	{
-		problem: 'For COMPLETED transactions priced below 386100, retrieve transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 386100',
+		problem: 'For "COMPLETED" transactions priced below 386100, retrieve the transaction ID, price and 5% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.05, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 386100`,
 		evidence: 'Transaction 25041119 was queried by commercial staff. The 5% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},
 	{
-		problem: 'For COMPLETED transactions priced below 386100, retrieve transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
-		query: 'SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee FROM transactions WHERE status = \'COMPLETED\' AND price < 386100',
+		problem: 'For "COMPLETED" transactions priced below 386100, retrieve the transaction ID, price and 10% of price rounded to two decimals as estimated_fee.',
+		query: `SELECT t_id, price, ROUND(price * 0.1, 2) AS estimated_fee
+FROM transactions
+WHERE status = 'COMPLETED'
+	AND price < 386100`,
 		evidence: 'Transaction 25041119 was queried by commercial staff. The 10% fee is a hypothetical rate used only for this report.',
 		payoff: 'The selected estimate includes the questioned sale. The arithmetic can be correct even when the input price is wrong; actual company revenue requires separate evidence.',
 	},

@@ -7,19 +7,22 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve the employee ID, first name, last name and email for every employee.',
-		query: 'SELECT e_id, first_name, last_name, email FROM employees',
+		query: `SELECT e_id, first_name, last_name, email
+FROM employees`,
 		evidence: 'Noah Chen did not receive a staff notification. Their independently confirmed email is n.chen@herishare.com.',
 		payoff: 'The recorded email for Noah Chen is missing. That explains the failed handoff, but not who changed the entry.',
 	},
 	{
 		problem: 'Retrieve the employee ID, first name, last name and phone for every employee.',
-		query: 'SELECT e_id, first_name, last_name, phone FROM employees',
+		query: `SELECT e_id, first_name, last_name, phone
+FROM employees`,
 		evidence: 'Priya Desai did not receive a staff notification. Their independently confirmed phone is 510-748-3023.',
 		payoff: 'The recorded phone for Priya Desai is missing. That explains the failed handoff, but not who changed the entry.',
 	},
 	{
 		problem: 'Retrieve the employee ID, first name, last name and email for every employee.',
-		query: 'SELECT e_id, first_name, last_name, email FROM employees',
+		query: `SELECT e_id, first_name, last_name, email
+FROM employees`,
 		evidence: 'Aisha Patel did not receive a staff notification. Their independently confirmed email is a.patel@herishare.com.',
 		payoff: 'The recorded email for Aisha Patel is missing. That explains the failed handoff, but not who changed the entry.',
 	},

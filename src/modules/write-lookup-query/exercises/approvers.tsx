@@ -6,20 +6,38 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve employee ID, first name and last name for the employee listed as approver on expense 509901.',
-		query: 'SELECT e_id, first_name, last_name FROM employees WHERE e_id = (SELECT approved_by FROM expenses WHERE exp_id = 509901)',
+		problem: 'Retrieve the employee ID, first name and last name for the employee listed as approver on expense 509901.',
+		query: `SELECT e_id, first_name, last_name
+FROM employees
+WHERE e_id = (
+	SELECT approved_by
+	FROM expenses
+	WHERE exp_id = 509901
+)`,
 		evidence: 'Expense 509901 is the earlier request for Database support - invoice LS-184. The department wants to compare its expected authorization with the later request.',
 		payoff: 'The earlier entry names the expected approver. The later entry’s different or missing authorization remains unexplained; neither field records the data-entry actor.',
 	},
 	{
-		problem: 'Retrieve employee ID, first name and last name for the employee listed as approver on expense 509903.',
-		query: 'SELECT e_id, first_name, last_name FROM employees WHERE e_id = (SELECT approved_by FROM expenses WHERE exp_id = 509903)',
+		problem: 'Retrieve the employee ID, first name and last name for the employee listed as approver on expense 509903.',
+		query: `SELECT e_id, first_name, last_name
+FROM employees
+WHERE e_id = (
+	SELECT approved_by
+	FROM expenses
+	WHERE exp_id = 509903
+)`,
 		evidence: 'Expense 509903 is the earlier request for Provenance services - invoice LS-227. The department wants to compare its expected authorization with the later request.',
 		payoff: 'The earlier entry names the expected approver. The later entry’s different or missing authorization remains unexplained; neither field records the data-entry actor.',
 	},
 	{
-		problem: 'Retrieve employee ID, first name and last name for the employee listed as approver on expense 509905.',
-		query: 'SELECT e_id, first_name, last_name FROM employees WHERE e_id = (SELECT approved_by FROM expenses WHERE exp_id = 509905)',
+		problem: 'Retrieve the employee ID, first name and last name for the employee listed as approver on expense 509905.',
+		query: `SELECT e_id, first_name, last_name
+FROM employees
+WHERE e_id = (
+	SELECT approved_by
+	FROM expenses
+	WHERE exp_id = 509905
+)`,
 		evidence: 'Expense 509905 is the earlier request for Platform support - invoice LS-316. The department wants to compare its expected authorization with the later request.',
 		payoff: 'The earlier entry names the expected approver. The later entry’s different or missing authorization remains unexplained; neither field records the data-entry actor.',
 	},

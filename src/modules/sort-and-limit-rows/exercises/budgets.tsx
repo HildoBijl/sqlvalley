@@ -7,13 +7,17 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve all departments ordered by budget, smallest first, with unknown budgets last, then department ID ascending.',
-		query: 'SELECT * FROM departments ORDER BY budget ASC NULLS LAST, d_id ASC',
+		query: `SELECT *
+FROM departments
+ORDER BY budget ASC NULLS LAST, d_id ASC`,
 		evidence: 'The requested internal report uses smallest budgets first.',
 		payoff: 'That is the ordering I needed for the internal brief. I’ll take the report from here.',
 	},
 	{
 		problem: 'Retrieve all departments ordered by budget, largest first, with unknown budgets last, then department ID ascending.',
-		query: 'SELECT * FROM departments ORDER BY budget DESC NULLS LAST, d_id ASC',
+		query: `SELECT *
+FROM departments
+ORDER BY budget DESC NULLS LAST, d_id ASC`,
 		evidence: 'The requested internal report uses largest budgets first.',
 		payoff: 'That is the ordering I needed for the internal brief. I’ll take the report from here.',
 	},

@@ -8,7 +8,7 @@ Import public tools from `@/curriculum`. Internal files use relative imports to 
 
 - `moduleDefinition.ts` and `modulePresentation.ts`: module IDs, prerequisites, names, and descriptions.
 - `buildModuleExercises.ts`: builds exercise registrations with curriculum defaults. Modules load the resulting registrations through their own exercise registry.
-- `database`: table introductions and the curriculum-specific `SqlModuleProvider`.
+- `database`: table introductions, the curriculum-specific `SqlModuleProvider`, and the story database source. Story rows and modifications apply only to the full dataset. The small dataset uses the mock-data CSV files directly; when available, `record_changes` has its schema but no rows in the small dataset.
 - `schemas`: shared lesson content describing the SQL Valley, Companies, and Shopping datasets.
 - `skillTreeVisualizations`: SQL, relational-algebra, and Datalog layouts plus their shared registry. Navigation owns paths and menu labels.
 

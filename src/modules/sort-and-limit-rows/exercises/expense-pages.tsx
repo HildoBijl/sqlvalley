@@ -7,19 +7,31 @@ import { Par } from '@/ui'
 const variants = [
 	{
 		problem: 'Retrieve 3 expenses after skipping the first 0, ordered by amount descending with unknowns last, then expense ID ascending.',
-		query: 'SELECT * FROM expenses ORDER BY amount DESC NULLS LAST, exp_id ASC LIMIT 3 OFFSET 0',
+		query: `SELECT *
+FROM expenses
+ORDER BY amount DESC NULLS LAST, exp_id ASC
+LIMIT 3
+OFFSET 0`,
 		evidence: 'This is a page request, not a claim that a particular expense is suspicious. Preview and full-data rankings may differ.',
 		payoff: 'That is the page I asked for. The ranking gives me the selected internal records.',
 	},
 	{
 		problem: 'Retrieve 5 expenses after skipping the first 2, ordered by amount descending with unknowns last, then expense ID ascending.',
-		query: 'SELECT * FROM expenses ORDER BY amount DESC NULLS LAST, exp_id ASC LIMIT 5 OFFSET 2',
+		query: `SELECT *
+FROM expenses
+ORDER BY amount DESC NULLS LAST, exp_id ASC
+LIMIT 5
+OFFSET 2`,
 		evidence: 'This is a page request, not a claim that a particular expense is suspicious. Preview and full-data rankings may differ.',
 		payoff: 'That is the page I asked for. The ranking gives me the selected internal records.',
 	},
 	{
 		problem: 'Retrieve 4 expenses after skipping the first 1, ordered by amount descending with unknowns last, then expense ID ascending.',
-		query: 'SELECT * FROM expenses ORDER BY amount DESC NULLS LAST, exp_id ASC LIMIT 4 OFFSET 1',
+		query: `SELECT *
+FROM expenses
+ORDER BY amount DESC NULLS LAST, exp_id ASC
+LIMIT 4
+OFFSET 1`,
 		evidence: 'This is a page request, not a claim that a particular expense is suspicious. Preview and full-data rankings may differ.',
 		payoff: 'That is the page I asked for. The ranking gives me the selected internal records.',
 	},

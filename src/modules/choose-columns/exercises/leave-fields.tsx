@@ -6,20 +6,23 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
-		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
+		problem: 'Retrieve the employee ID, start date, end date and status from every contract. Rename status to leave_category.',
+		query: `SELECT e_id, start_date, end_date, status AS leave_category
+FROM contracts`,
 		evidence: 'Noah Chen (employee 72738553) had sick leave approved from January 22, 2024. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records PTO, unlike the approval’s SICK_LEAVE. We have a specific discrepancy to follow up.',
 	},
 	{
-		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
-		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
+		problem: 'Retrieve the employee ID, start date, end date and status from every contract. Rename status to leave_category.',
+		query: `SELECT e_id, start_date, end_date, status AS leave_category
+FROM contracts`,
 		evidence: 'Priya Desai (employee 47132966) had PTO approved from December 11, 2023. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records SICK_LEAVE, unlike the approval’s PTO. We have a specific discrepancy to follow up.',
 	},
 	{
-		problem: 'Retrieve employee ID, start date, end date and status from every contract. Rename status to leave_category.',
-		query: 'SELECT e_id, start_date, end_date, status AS leave_category FROM contracts',
+		problem: 'Retrieve the employee ID, start date, end date and status from every contract. Rename status to leave_category.',
+		query: `SELECT e_id, start_date, end_date, status AS leave_category
+FROM contracts`,
 		evidence: 'Aisha Patel (employee 69733054) had sick leave approved from April 22, 2024. Staff say it was handled differently. Could you pull a full overview of the recorded contract statuses?',
 		payoff: 'The leave row records PTO, unlike the approval’s SICK_LEAVE. We have a specific discrepancy to follow up.',
 	},

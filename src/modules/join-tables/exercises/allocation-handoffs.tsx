@@ -6,20 +6,38 @@ import { Par } from '@/ui'
 
 const variants = [
 	{
-		problem: 'For employees 72738553, 47132966, retrieve employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
-		query: 'SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name FROM employees AS e LEFT JOIN allocations AS a ON a.e_id = e.e_id LEFT JOIN departments AS d ON d.d_id = a.d_id WHERE e.e_id IN (72738553, 47132966)',
+		problem: 'For employees 72738553, 47132966, retrieve the employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
+		query: `SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name
+FROM employees AS e
+LEFT JOIN allocations AS a
+	ON a.e_id = e.e_id
+LEFT JOIN departments AS d
+	ON d.d_id = a.d_id
+WHERE e.e_id IN (72738553, 47132966)`,
 		evidence: 'Staff say their approval handoffs are not reaching the expected teams. The current allocation table has no dates and can contain several memberships per person.',
 		payoff: 'Noah’s directory row survives with no department match. That explains a missing routing reference. The current table cannot prove when an allocation disappeared or who removed it.',
 	},
 	{
-		problem: 'For employees 72738553, 69733054, retrieve employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
-		query: 'SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name FROM employees AS e LEFT JOIN allocations AS a ON a.e_id = e.e_id LEFT JOIN departments AS d ON d.d_id = a.d_id WHERE e.e_id IN (72738553, 69733054)',
+		problem: 'For employees 72738553, 69733054, retrieve the employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
+		query: `SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name
+FROM employees AS e
+LEFT JOIN allocations AS a
+	ON a.e_id = e.e_id
+LEFT JOIN departments AS d
+	ON d.d_id = a.d_id
+WHERE e.e_id IN (72738553, 69733054)`,
 		evidence: 'Staff say their approval handoffs are not reaching the expected teams. The current allocation table has no dates and can contain several memberships per person.',
 		payoff: 'Noah’s directory row survives with no department match. That explains a missing routing reference. The current table cannot prove when an allocation disappeared or who removed it.',
 	},
 	{
-		problem: 'For employees 72738553, 47132966, 69733054, retrieve employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
-		query: 'SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name FROM employees AS e LEFT JOIN allocations AS a ON a.e_id = e.e_id LEFT JOIN departments AS d ON d.d_id = a.d_id WHERE e.e_id IN (72738553, 47132966, 69733054)',
+		problem: 'For employees 72738553, 47132966, 69733054, retrieve the employee ID, first name, last name, department ID and department name as department_name. Include each employee even if no department allocation exists.',
+		query: `SELECT e.e_id, e.first_name, e.last_name, d.d_id, d.d_name AS department_name
+FROM employees AS e
+LEFT JOIN allocations AS a
+	ON a.e_id = e.e_id
+LEFT JOIN departments AS d
+	ON d.d_id = a.d_id
+WHERE e.e_id IN (72738553, 47132966, 69733054)`,
 		evidence: 'Staff say their approval handoffs are not reaching the expected teams. The current allocation table has no dates and can contain several memberships per person.',
 		payoff: 'Noah’s directory row survives with no department match. That explains a missing routing reference. The current table cannot prove when an allocation disappeared or who removed it.',
 	},

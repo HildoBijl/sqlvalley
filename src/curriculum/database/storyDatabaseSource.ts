@@ -1,20 +1,20 @@
 import { type TableKey, databaseSource as baselineSource } from '@sqlvalley/mock-data'
 import type { DatabaseSource } from '@sqlvalley/sql/databaseProvider'
 
-import previewRows from './storyPreviewRows.json'
 import { expenseCases, personnelCases, performanceCases, routineExpenseRows, saleCases, sqlLiteral } from './storyCases'
 
 export type StoryTableKey = TableKey | 'recordChanges'
 export const storyTableKeys: readonly StoryTableKey[] = [...baselineSource.tableKeys, 'recordChanges']
 const evidenceColumns = ['change_id', 'table_name', 'row_key', 'field_name', 'old_value', 'new_value', 'actor_e_id', 'changed_at', 'change_kind', 'source']
 
-function buildEvidenceSql() {
+function buildEvidenceSql(includeRows: boolean) {
 	const statements = [`CREATE TABLE record_changes (
 		change_id INTEGER PRIMARY KEY, table_name TEXT NOT NULL, row_key TEXT NOT NULL,
 		field_name TEXT NOT NULL, old_value TEXT, new_value TEXT, actor_e_id INTEGER NOT NULL,
 		changed_at TEXT NOT NULL, change_kind TEXT NOT NULL, source TEXT NOT NULL,
 		FOREIGN KEY (actor_e_id) REFERENCES employees(e_id)
 	)`]
+	if (!includeRows) return statements.join(';\n') + ';\n'
 	let id = 0
 	const add = (table: string, key: string | number, field: string, before: string | number | null, after: string | number | null, actor: number, kind = 'UPDATE') => {
 		const values = [++id, table, String(key), field, before === null ? null : String(before), after === null ? null : String(after), actor, '2025-04-22 09:00:00', kind, 'Independent signed change-log export; authenticated individual account']
@@ -41,16 +41,9 @@ function buildEvidenceSql() {
 	return statements.join(';\n') + ';\n'
 }
 
-function buildOverlaySql(tables: readonly string[], size: string) {
+function buildOverlaySql(tables: readonly string[]) {
 	const statements: string[] = []
 	const has = (table: string) => tables.includes(table)
-	if (size === 'small') {
-		for (const [table, copy] of Object.entries(previewRows)) {
-			const key = table === 'quarterly_performance' ? 'quarterlyPerformance' : table
-			if (!has(key)) continue
-			for (const row of copy.rows) statements.push(`INSERT OR IGNORE INTO ${table} (${copy.columns.join(', ')}) VALUES (${row.map(sqlLiteral).join(', ')})`)
-		}
-	}
 	if (has('employees')) for (const item of personnelCases) {
 		statements.push(`UPDATE employees SET ${item.contactField} = NULL, current_salary = ${item.recordedSalary}, city = ${sqlLiteral(item.recordedCity)} WHERE e_id = ${item.id}`)
 	}
@@ -79,7 +72,7 @@ export const storyDatabaseSource = {
 	buildSql: ({ tables, size }: { tables: string[]; size?: string }) => {
 		if (size !== 'small' && size !== 'full') throw new Error('Unknown story dataset size.')
 		return baselineSource.buildSql({ tables: tables.filter(table => table !== 'recordChanges'), size })
-			+ '\n' + buildOverlaySql(tables, size)
-			+ (tables.includes('recordChanges') ? buildEvidenceSql() : '')
+			+ (size === 'full' ? '\n' + buildOverlaySql(tables) : '')
+			+ (tables.includes('recordChanges') ? buildEvidenceSql(size === 'full') : '')
 	},
 } satisfies DatabaseSource
