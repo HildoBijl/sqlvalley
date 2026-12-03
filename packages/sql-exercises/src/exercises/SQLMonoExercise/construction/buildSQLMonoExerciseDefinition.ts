@@ -17,9 +17,9 @@ export type SQLMonoExerciseDefinitionSpec<Parameters extends Record<string, unkn
 )
 
 // Build the SQL logic on top of the upstream mono-exercise reducer.
-export function buildSQLMonoExerciseDefinition<Parameters extends Record<string, unknown> = Record<string, never>>(spec: SQLMonoExerciseDefinitionSpec<Parameters>) {
+export function buildSQLMonoExerciseDefinition<TParameters extends Record<string, unknown> = Record<string, never>>(spec: SQLMonoExerciseDefinitionSpec<TParameters>) {
 	const { generateParameters, getSolution } = spec
-	return buildMonoExercise<Parameters, { query: string }, unknown, unknown>({
+	const definition = buildMonoExercise<TParameters, { query: string }, unknown, unknown>({
 		metadata: spec.metadata ?? {},
 
 		valueTypes: sqlValueTypes,
@@ -28,24 +28,39 @@ export function buildSQLMonoExerciseDefinition<Parameters extends Record<string,
 
 		getSolution: getSolution ? data => getSolution({ ...data, context: ensureSqlModuleContext(data.context) }) : () => ({ query: spec.solution }),
 
-		checkInput: async ({ input, solution, context }) => {
-			let handle: DatabaseHandle | undefined
-			try {
-				// Check that all parameters and the database is present.
-				if (!solution || !solution.query) throw new Error('Missing SQL exercise solution.')
-				if (typeof input.query !== 'string') throw new Error('Invalid SQL query value.')
-				const sqlContext = ensureSqlModuleContext(context)
-				handle = sqlContext.getGradingDatabaseHandle(sqlDatasetSizes.full)
-				const database = sqlContext.getGradingDatabase(sqlDatasetSizes.full)
-
-				// Grade the query according to the given options.
-				const result = gradeSqlQuery({ input: input.query, expected: solution.query, database, comparisonOptions: spec.comparisonOptions })
-				return { correct: result.correct, report: { query: result } }
-			} catch {
-				return { correct: false, report: { query: { correct: false, result: { reason: 'grading-error' } } } }
-			} finally {
-				handle?.reset() // Restore the grading data after both successful and failed checks.
-			}
-		},
+		checkInput: ({ input, solution, context }) => checkSqlAnswer(input.query, solution?.query, context, spec.comparisonOptions),
 	})
+
+	return {
+		...definition,
+		async processSoloAction(input: Parameters<typeof definition.processSoloAction>[0]) {
+			if (!input.state.done) return definition.processSoloAction(input)
+			if (input.action.type !== 'input') return { state: input.state }
+			// Let the upstream reducer produce the report without recording skill updates.
+			const gradingState = { ...input.state }
+			delete gradingState.done
+			const { report } = await definition.processSoloAction({ ...input, state: gradingState, updateSkills: undefined })
+			return { state: input.state, report }
+		},
+	}
+}
+
+function checkSqlAnswer(input: unknown, expected: unknown, context: unknown, comparisonOptions?: ComparisonOptions) {
+	let handle: DatabaseHandle | undefined
+	try {
+		// Check that all parameters and the database is present.
+		if (typeof expected !== 'string' || !expected) throw new Error('Missing SQL exercise solution.')
+		if (typeof input !== 'string') throw new Error('Invalid SQL query value.')
+		const sqlContext = ensureSqlModuleContext(context)
+		handle = sqlContext.getGradingDatabaseHandle(sqlDatasetSizes.full)
+		const database = sqlContext.getGradingDatabase(sqlDatasetSizes.full)
+
+		// Grade the query according to the given options.
+		const result = gradeSqlQuery({ input, expected, database, comparisonOptions })
+		return { correct: result.correct, report: { query: result } }
+	} catch {
+		return { correct: false, report: { query: { correct: false, result: { reason: 'grading-error' } } } }
+	} finally {
+		handle?.reset() // Restore the grading data after both successful and failed checks.
+	}
 }

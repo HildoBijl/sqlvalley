@@ -18,6 +18,7 @@ export interface MonoExerciseProps {
 	InputVisualization?: ComponentType<MonoExerciseInputVisualizationProps>
 	Prompt?: ComponentType<MonoExercisePromptProps>
 	Payoff?: ComponentType<MonoExercisePayoffProps>
+	allowCompletedAnswerCheck?: boolean
 }
 
 export function MonoExercise(props: MonoExerciseProps) {
@@ -26,7 +27,7 @@ export function MonoExercise(props: MonoExerciseProps) {
 	</InputExerciseProvider>
 }
 
-function MonoExerciseContent({ Problem, InputArea, Solution, InputVisualization, Prompt, Payoff }: MonoExerciseProps) {
+function MonoExerciseContent({ Problem, InputArea, Solution, InputVisualization, Prompt, Payoff, allowCompletedAnswerCheck = false }: MonoExerciseProps) {
 	// Extract and verify data from contexts.
 	const { currentExercise: { definition, instance: exerciseInstance }, submitting, storyMode, admin } = useExerciseSessionContext()
 	if (!isMonoExercise(definition)) throw new Error('MonoExercise requires a mono-exercise definition.')
@@ -44,8 +45,8 @@ function MonoExerciseContent({ Problem, InputArea, Solution, InputVisualization,
 		<ExerciseSection title="Exercise">
 			<Problem parameters={parameters} />
 		</ExerciseSection>
-		<InputArea parameters={parameters} disabled={complete || submitting} onSubmit={submitInput} />
-		<ExerciseControls />
+		<InputArea parameters={parameters} disabled={submitting || (complete && !allowCompletedAnswerCheck)} onSubmit={complete && !allowCompletedAnswerCheck ? undefined : submitInput} />
+		<ExerciseControls showAnswerCheck={allowCompletedAnswerCheck} />
 		{InputVisualization ? <InputVisualization parameters={parameters} input={input} state={state} /> : null}
 		{storyMode && state.solved && Payoff ? <Payoff parameters={parameters} /> : null}
 		{complete || admin.showControls ? <ExerciseSection key={complete ? 'completed-solution' : 'admin-solution'} title="Solution" collapsible defaultExpanded={complete}>

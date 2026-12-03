@@ -16,7 +16,7 @@ export interface SqlInputProps {
 	height?: string
 }
 
-export function SqlInput({ name, disabled = false, onSubmit, height = '125px' }: SqlInputProps) {
+export function SqlInput({ name, disabled = false, onSubmit, height = '145px' }: SqlInputProps) {
 	// Register the input field to the InputExercise.
 	const validate = useSqlQueryValidation()
 	const { value, setValue, validation, feedback } = useInputField(name, { type: sqlType, normalizeInput: normalizeSqlInput, hydrateInput: hydrateSqlInput, validate, getFeedback: getSqlFeedback })

@@ -3,7 +3,7 @@ import { useContext, useMemo } from 'react'
 import { deepEqual, isPlainDataObject } from '@step-wise/js-utils'
 import { useStableValue } from '@step-wise/react-utils'
 import { isInputExercise } from '@step-wise/input-exercises'
-import { useExerciseDefinition, useLastInputEvent, useExerciseContext } from '@sqlvalley/exercise-manager'
+import { useExerciseDefinition, useExerciseContext, useCurrentExerciseInstance } from '@sqlvalley/exercise-manager'
 
 import type { InputFeedback } from './fieldTypes'
 import { InputExerciseContext } from './context'
@@ -19,12 +19,17 @@ export function useFieldFeedback(name: string): InputFeedback | undefined {
 	const inputValue = useStableValue(field?.normalizeInput(input?.[name]), deepEqual)
 	const expected = useStableValue(solution?.[name], deepEqual)
 
-	// Load in the last submitted input for this field and the corresponding report.
-	const lastInputEvent = useLastInputEvent()
-	const submittedInput = lastInputEvent?.action.input
-	const hasSubmittedInput = isPlainDataObject(submittedInput) && Object.prototype.hasOwnProperty.call(submittedInput, name)
-	const submittedInputValue = useStableValue(hasSubmittedInput ? submittedInput[name] : undefined, deepEqual)
-	const report = useStableValue(lastInputEvent?.event.report?.[name], deepEqual)
+	// Find the latest saved submission matching the current field value.
+	const { history } = useCurrentExerciseInstance()
+	const matchingEvent = useMemo(() => {
+		if (inputValue === undefined) return
+		for (let index = history.length - 1; index >= 0; index--) {
+			const event = history[index]
+			const { action } = event
+			if (action.type === 'input' && isPlainDataObject(action.input) && deepEqual(inputValue, action.input[name])) return event
+		}
+	}, [history, inputValue, name])
+	const report = useStableValue(matchingEvent?.report?.[name], deepEqual)
 
 	// Load in validation info for the field.
 	const validation = getFieldValidation(name)
@@ -38,10 +43,10 @@ export function useFieldFeedback(name: string): InputFeedback | undefined {
 
 	// When anything changes, recompute the feedback using the respective functions.
 	const feedback = useMemo(() => {
-		if (!inputValid || !getFeedback || !hasSubmittedInput || inputValue === undefined || !deepEqual(inputValue, submittedInputValue)) return
+		if (!inputValid || !getFeedback || !matchingEvent || inputValue === undefined) return
 		const domainValue = valueOperations.interpretInput({ [name]: inputValue })[name]
 		return getFeedback({ report, input: domainValue, expected, rawInput: inputValue, context: exerciseContext })
-	}, [inputValid, getFeedback, hasSubmittedInput, inputValue, submittedInputValue, report, expected, valueOperations, name, exerciseContext])
+	}, [inputValid, getFeedback, matchingEvent, inputValue, report, expected, valueOperations, name, exerciseContext])
 
 	// Return feedback. Prioritize validation feedback.
 	if (!inputValid) return validation.feedback == null ? undefined : { type: 'warning', message: validation.feedback }

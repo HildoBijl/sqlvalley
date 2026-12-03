@@ -25,6 +25,7 @@ export function buildSQLMonoExerciseComponent<Parameters extends Record<string, 
 		InputVisualization: SQLExerciseInputVisualization,
 		Prompt: spec.Prompt as ComponentType<MonoExercisePromptProps> | undefined,
 		Payoff: spec.Payoff as ComponentType<MonoExercisePayoffProps> | undefined,
+		allowCompletedAnswerCheck: true,
 	}
 
 	// Render the MonoExercise component.

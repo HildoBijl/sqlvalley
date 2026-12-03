@@ -1,3 +1,4 @@
+import { deepEqual } from '@step-wise/js-utils'
 import { getCurrentState } from '@step-wise/exercise-definition'
 import { isInputExercise } from '@step-wise/input-exercises'
 import { useExerciseSessionContext, useExerciseContext } from '@sqlvalley/exercise-manager'
@@ -25,7 +26,10 @@ export function useInputExercise() {
 
 	// Set up input field validation, determine its effect on buttons and build a submit function from it.
 	const { getFieldValidation, allInputsValid, validationPending, canSubmitCurrentInput, getInputKey } = useInputValidation({ input, context: exerciseContext, fields, normalizeInput })
-	const { canGiveUp, isSubmitButtonEnabled } = useButtonAvailability({ allInputsValid, validationPending, submitting })
+	const { canGiveUp, isSubmitButtonEnabled: validationAllowsSubmission } = useButtonAvailability({ allInputsValid, validationPending, submitting })
+	const normalizedInput = input && validationAllowsSubmission ? normalizeInput(input) : undefined
+	const alreadySubmitted = normalizedInput !== undefined && instance.history.some(({ action }) => action.type === 'input' && deepEqual(action.input, normalizedInput))
+	const isSubmitButtonEnabled = validationAllowsSubmission && !alreadySubmitted
 	const submitInput = useSubmitInput({ input, normalizeInput, isSubmitButtonEnabled, canSubmitCurrentInput })
 
 	// Determine the solution for the exercise and allow its insertion.

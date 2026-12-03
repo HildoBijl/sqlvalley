@@ -9,7 +9,7 @@ export interface MonoExerciseProblemProps {
 export interface MonoExerciseInputAreaProps {
 	parameters: ExerciseParameters
 	disabled: boolean
-	onSubmit: () => void
+	onSubmit?: () => void
 }
 
 export interface MonoExerciseSolutionProps {

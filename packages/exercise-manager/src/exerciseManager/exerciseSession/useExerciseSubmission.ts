@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 
 import { useIsMountedRef } from '@step-wise/react-utils'
 import { ensureSetup } from '@step-wise/skill-setup'
-import { type ExerciseAction, getCurrentState } from '@step-wise/exercise-definition'
+import { type ExerciseAction, getCurrentState, isExerciseDone } from '@step-wise/exercise-definition'
 import type { ExerciseInstance } from '@sqlvalley/exercise-instances'
 
 import type { ExerciseRegistration } from '../../exerciseSessionContext'
@@ -32,6 +32,8 @@ export function useExerciseSubmission({ skillId, storage, currentExerciseInstanc
 		// Ensure that we only do stuff when everything is ready, there's no ongoing operation, and the exercise is the one we expect.
 		const instance = storage.getCurrentInstance(skillId)
 		if (!contextReady || !registration || !instance || activeOperation.current !== undefined) return
+		const complete = isExerciseDone(instance)
+		if (complete && action.type !== 'input') return
 		if (instance.exerciseId !== registration.exerciseId || instance.version !== (registration.definition.metadata.version ?? 1) || instance.startedAt !== currentExerciseInstance?.startedAt || instance.parameters !== currentExerciseInstance?.parameters) return
 		activeOperation.current = 'submission'
 		setSubmitting(true)
@@ -49,7 +51,7 @@ export function useExerciseSubmission({ skillId, storage, currentExerciseInstanc
 				state: previousState,
 				action,
 				context,
-				updateSkills: (setupLike, correct) => {
+				updateSkills: complete ? undefined : (setupLike, correct) => {
 					const setup = ensureSetup(setupLike)
 					if (correct && setup.type === 'Skill') solvedSkillIds.push(...setup.getSkillList())
 				},
@@ -58,7 +60,8 @@ export function useExerciseSubmission({ skillId, storage, currentExerciseInstanc
 			// Run a final check: is the exercise still mounted? If so, store the outcome of the action.
 			const latestInstance = storage.getCurrentInstance(skillId)
 			if (!mounted.current || latestInstance?.parameters !== instance.parameters || latestInstance.history.length !== instance.history.length) return
-			storage.submitAction(skillId, action, state, report, solvedSkillIds)
+			if (latestInstance.startedAt !== instance.startedAt || latestInstance.exerciseId !== instance.exerciseId) return
+			storage.submitAction(skillId, action, complete ? previousState : state, report, solvedSkillIds)
 
 		} catch (cause) {
 			// On an error, register it.

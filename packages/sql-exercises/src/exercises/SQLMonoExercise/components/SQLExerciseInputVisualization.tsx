@@ -2,10 +2,9 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { Alert, Box, Button, Collapse, Divider, Paper, Typography } from '@mui/material'
 import { ExpandLess, ExpandMore } from '@mui/icons-material'
 
-import { isStateDone } from '@step-wise/exercise-definition'
 import type { Database } from '@sqlvalley/sqljs'
 import { DataTable, executeQuery, useDatasetSize } from '@sqlvalley/sql'
-import { type MonoExerciseInputVisualizationProps, useInputExerciseContext } from '@sqlvalley/input-exercise-components'
+import { useInputExerciseContext } from '@sqlvalley/input-exercise-components'
 
 import { DatasetSizeSelector } from '../../../DatasetSizeSelector'
 import { sqlDatasetSizes } from '../../../datasetSizes'
@@ -13,7 +12,7 @@ import type { SqlQueryValidationReport } from '../../../sqlInput'
 import { useSqlExerciseContext } from '../../../exerciseContext'
 
 // The InputVisualization component for SQL Exercises.
-export function SQLExerciseInputVisualization({ state }: MonoExerciseInputVisualizationProps) {
+export function SQLExerciseInputVisualization() {
 	// The validation has the query result, so use that to display the query output.
 	const { getFieldValidation } = useInputExerciseContext()
 	const validation = getFieldValidation('query')
@@ -22,12 +21,7 @@ export function SQLExerciseInputVisualization({ state }: MonoExerciseInputVisual
 	// Get the dataset size. Check the small-dataset-warning.
 	const showSmallDatasetWarning = useShowSmallDatasetWarning(validationReport)
 
-	// Control expansion of the component. Hide the component upon exercise completion to make sure the solution becomes visible,
-	const complete = isStateDone(state)
-	const [expanded, setExpanded] = useState(() => !complete)
-	useEffect(() => {
-		setExpanded(!complete)
-	}, [complete])
+	const [expanded, setExpanded] = useState(true)
 
 	// Set up the input visualization that renders the query output.
 	const content = <QueryResults validationReport={validationReport} status={validation.status} showSmallDatasetWarning={showSmallDatasetWarning} />

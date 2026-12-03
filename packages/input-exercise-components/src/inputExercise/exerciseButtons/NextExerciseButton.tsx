@@ -9,7 +9,7 @@ export interface NextExerciseButtonProps {
 
 export function NextExerciseButton({ disabled = false }: NextExerciseButtonProps) {
 	const { submitting, controls } = useExerciseSessionContext()
-	return <Button variant="contained" size="medium" startIcon={<ArrowForward />} disabled={disabled || submitting} onClick={controls.startNewExercise} title="Move to the next exercise">
+	return <Button variant="contained" size="medium" endIcon={<ArrowForward />} disabled={disabled || submitting} onClick={controls.startNewExercise} title="Move to the next exercise">
 		Next Exercise
 	</Button>
 }
