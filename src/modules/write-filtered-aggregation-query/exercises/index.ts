@@ -4,7 +4,7 @@ import { buildModuleExercises } from '@/curriculum'
 
 import exercise0 from './category-results'
 import exercise1 from './shortfalls'
-import exercise2 from './quarter-comparisons'
+import exercise2 from './yearly-revenue'
 
 export default function buildExercises(skillId: string): ExerciseRegistration[] {
 	return buildModuleExercises([exercise0, exercise1, exercise2], skillId)

@@ -4,65 +4,27 @@ import { defineSQLMonoExercise } from '@sqlvalley/sql-exercises'
 import { SpeechBox } from '@/learning'
 import { Par } from '@/ui'
 
-const variants = [
-	{
-		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 50000.',
-		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
+const query = `SELECT quarter, COUNT(*) AS loss_making_categories
 FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-GROUP BY category
-HAVING SUM(operating_expenses) - SUM(revenue) > 50000`,
-		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
-		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
-	},
-	{
-		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 100000.',
-		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
-FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-GROUP BY category
-HAVING SUM(operating_expenses) - SUM(revenue) > 100000`,
-		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
-		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
-	},
-	{
-		problem: 'For fiscal year 2025 "Q1" retrieve the category and total operating expenses minus total revenue as recorded_shortfall, for categories whose grouped shortfall exceeds 200000.',
-		query: `SELECT category, SUM(operating_expenses) - SUM(revenue) AS recorded_shortfall
-FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-GROUP BY category
-HAVING SUM(operating_expenses) - SUM(revenue) > 200000`,
-		evidence: 'Signed close statements independently disagree with several stored revenue figures. The threshold is a reporting choice, not a declaration that these categories truly lost money.',
-		payoff: 'The report concentrates its apparent shortfalls in particular categories. Together with the retained statements, that gives us a pattern to investigate rather than a sound case against the pivot.',
-	},
-] as const
+WHERE fiscal_year = 2024
+	AND revenue < operating_expenses
+GROUP BY quarter
+HAVING COUNT(*) >= 5`
 
 export default defineSQLMonoExercise({
 	exerciseId: 'shortfalls',
 	definition: {
-		metadata: { version: 1 },
-		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
-		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
-		comparisonOptions: {requireEqualColumnNames:true},
+		metadata: { version: 2 },
+		solution: query,
+		comparisonOptions: { requireEqualColumnNames: true },
 	},
 	component: {
-		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
-		Prompt: ({ parameters }) => <>
-			{/* Purpose: Find the scope of the weak-looking report. */}
-			{/* Goal: Apply a threshold to a grouped difference. */}
-			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
-		</>,
-		Payoff: ({ parameters }) => <>
-			{/* Purpose: Interpret the investigation’s result. */}
-			{/* Goal: Apply a threshold to a grouped difference. */}
-			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
-		</>,
-		Solution: ({ parameters }) => <>
-			<Par>Calculate the grouped difference in both SELECT and HAVING; do not filter individual rows by a group total.</Par>
-			<SQLDisplay>{variants[parameters.variant].query}</SQLDisplay>
+		Problem: () => <Par>For fiscal year 2024, show each quarter and the number of categories whose recorded revenue was below their operating expenses in that quarter. Name the count loss_making_categories and include only quarters with at least five such categories.</Par>,
+		Prompt: () => <SpeechBox person="caesar"><Par>Count how many categories recorded a loss in each quarter of 2024. I want to know when losses were widespread.</Par></SpeechBox>,
+		Payoff: () => <SpeechBox person="caesar"><Par>Q3 and Q4 meet the cutoff in the stored report. Let's compare those quarters with the retained close statements.</Par></SpeechBox>,
+		Solution: () => <>
+			<Par>WHERE keeps the 2024 rows for categories that recorded a loss. Each category has one record per quarter, so COUNT(*) counts those categories. HAVING keeps quarters with at least five.</Par>
+			<SQLDisplay>{query}</SQLDisplay>
 		</>,
 	},
 })

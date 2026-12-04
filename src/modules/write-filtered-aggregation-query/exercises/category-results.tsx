@@ -4,68 +4,26 @@ import { defineSQLMonoExercise } from '@sqlvalley/sql-exercises'
 import { SpeechBox } from '@/learning'
 import { Par } from '@/ui'
 
-const variants = [
-	{
-		problem: 'For "PAINTING" in fiscal year 2025 "Q1", retrieve the category, total revenue as recorded_revenue and total operating expenses as recorded_costs, but only if grouped revenue is below grouped costs.',
-		query: `SELECT category, SUM(revenue) AS recorded_revenue, SUM(operating_expenses) AS recorded_costs
+const query = `SELECT category, SUM(revenue) AS recorded_revenue, SUM(operating_expenses) AS recorded_costs
 FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-	AND category = 'PAINTING'
+WHERE fiscal_year = 2024
 GROUP BY category
-HAVING SUM(revenue) < SUM(operating_expenses)`,
-		evidence: 'An independently retained signed Q1 close statement gives PAINTING revenue as $1,084,054.00. Compare that with the stored report; sale prices are not the same measure as company revenue.',
-		payoff: 'The report records only $108,405.40 of revenue for PAINTING. Its weak-looking result conflicts with the signed close statement, making deliberate interference a serious explanation.',
-	},
-	{
-		problem: 'For "SPORTS_MEMORABILIA" in fiscal year 2025 "Q1", retrieve the category, total revenue as recorded_revenue and total operating expenses as recorded_costs, but only if grouped revenue is below grouped costs.',
-		query: `SELECT category, SUM(revenue) AS recorded_revenue, SUM(operating_expenses) AS recorded_costs
-FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-	AND category = 'SPORTS_MEMORABILIA'
-GROUP BY category
-HAVING SUM(revenue) < SUM(operating_expenses)`,
-		evidence: 'An independently retained signed Q1 close statement gives SPORTS_MEMORABILIA revenue as $1,171,735.50. Compare that with the stored report; sale prices are not the same measure as company revenue.',
-		payoff: 'The report records only $117,173.55 of revenue for SPORTS_MEMORABILIA. Its weak-looking result conflicts with the signed close statement, making deliberate interference a serious explanation.',
-	},
-	{
-		problem: 'For "CERAMIC" in fiscal year 2025 "Q1", retrieve the category, total revenue as recorded_revenue and total operating expenses as recorded_costs, but only if grouped revenue is below grouped costs.',
-		query: `SELECT category, SUM(revenue) AS recorded_revenue, SUM(operating_expenses) AS recorded_costs
-FROM quarterly_performance
-WHERE fiscal_year = 2025
-	AND quarter = 'Q1'
-	AND category = 'CERAMIC'
-GROUP BY category
-HAVING SUM(revenue) < SUM(operating_expenses)`,
-		evidence: 'An independently retained signed Q1 close statement gives CERAMIC revenue as $183,458.00. Compare that with the stored report; sale prices are not the same measure as company revenue.',
-		payoff: 'The report records only $18,345.80 of revenue for CERAMIC. Its weak-looking result conflicts with the signed close statement, making deliberate interference a serious explanation.',
-	},
-] as const
+HAVING SUM(revenue) < SUM(operating_expenses)`
 
 export default defineSQLMonoExercise({
 	exerciseId: 'category-results',
 	definition: {
-		metadata: { version: 1 },
-		generateParameters: () => ({ variant: Math.floor(Math.random() * variants.length) }),
-		getSolution: ({ parameters }) => ({ query: variants[parameters.variant].query }),
-		comparisonOptions: {requireEqualColumnNames:true},
+		metadata: { version: 2 },
+		solution: query,
+		comparisonOptions: { requireEqualColumnNames: true },
 	},
 	component: {
-		Problem: ({ parameters }) => <Par>{variants[parameters.variant].problem}</Par>,
-		Prompt: ({ parameters }) => <>
-			{/* Purpose: Check a weak-looking quarterly category report. */}
-			{/* Goal: Filter source rows before testing grouped performance. */}
-			<SpeechBox person="caesar"><Par>{variants[parameters.variant].evidence}</Par></SpeechBox>
-		</>,
-		Payoff: ({ parameters }) => <>
-			{/* Purpose: Interpret the investigation’s result. */}
-			{/* Goal: Filter source rows before testing grouped performance. */}
-			<SpeechBox person="caesar"><Par>{variants[parameters.variant].payoff}</Par></SpeechBox>
-		</>,
-		Solution: ({ parameters }) => <>
-			<Par>WHERE selects the period and category; HAVING tests the totals after grouping.</Par>
-			<SQLDisplay>{variants[parameters.variant].query}</SQLDisplay>
+		Problem: () => <Par>For fiscal year 2024, show each category, its total revenue as recorded_revenue, and its total operating expenses as recorded_costs. Keep only categories whose total operating expenses exceeded their total revenue.</Par>,
+		Prompt: () => <SpeechBox person="caesar"><Par>Start with fiscal year 2024. I want to see which categories cost more to operate than they brought in across all four quarters.</Par></SpeechBox>,
+		Payoff: () => <SpeechBox person="caesar"><Par>These categories give us a shortlist for the audit. Compare their recorded totals with the retained close statements before drawing conclusions.</Par></SpeechBox>,
+		Solution: () => <>
+			<Par>WHERE selects the 2024 rows. GROUP BY combines the quarterly records for each category, and HAVING compares the annual totals.</Par>
+			<SQLDisplay>{query}</SQLDisplay>
 		</>,
 	},
 })
