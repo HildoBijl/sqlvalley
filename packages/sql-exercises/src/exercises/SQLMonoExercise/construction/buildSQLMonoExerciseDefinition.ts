@@ -31,12 +31,12 @@ export function buildSQLMonoExerciseDefinition<TParameters extends Record<string
 		checkInput: ({ input, solution, context }) => checkSqlAnswer(input.query, solution?.query, context, spec.comparisonOptions),
 	})
 
+	// Rather than returning the definition, hack the processSoloAction function from @step-wise/input-exercises to allow for grading after the exercise is done.
 	return {
 		...definition,
 		async processSoloAction(input: Parameters<typeof definition.processSoloAction>[0]) {
 			if (!input.state.done) return definition.processSoloAction(input)
 			if (input.action.type !== 'input') return { state: input.state }
-			// Let the upstream reducer produce the report without recording skill updates.
 			const gradingState = { ...input.state }
 			delete gradingState.done
 			const { report } = await definition.processSoloAction({ ...input, state: gradingState, updateSkills: undefined })

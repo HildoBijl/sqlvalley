@@ -15,7 +15,7 @@ export function SpeechBox({ person, picturePosition = 'left', children }: Speech
 		<Box component="img" src={character.picture} alt="" width={88} height={88} sx={{ width: { xs: 56, sm: 88 }, height: { xs: 56, sm: 88 }, flexShrink: 0, borderRadius: '50%' }} />
 		<Paper component="figcaption" variant="outlined" sx={{ flex: 1, minWidth: 0, p: { xs: 1.5, sm: 2 }, borderRadius: 3 }}>
 			<Typography component="div" sx={{ fontWeight: 600, mb: 1 }}>{character.name}</Typography>
-			<Box component="blockquote" sx={{ m: 0, overflowWrap: 'break-word', '& > * + *': { mt: 1 }, '& > :first-child': { mt: 0 }, '& > :last-child': { mb: 0 } }}>{children}</Box>
+			<Box component="blockquote" sx={{ m: 0, display: 'flex', flexDirection: 'column', gap: 1, overflowWrap: 'break-word', '& > *': { m: 0 } }}>{children}</Box>
 		</Paper>
 	</Box>
 }
