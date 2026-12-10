@@ -1,1 +1,3 @@
 change_id;table_name;row_key;field_name;old_value;new_value;actor_e_id;changed_at;change_kind;source
+25;employees;14338498;current_salary;235000;245000;23062301;2025-04-22 09:00:00;UPDATE;"Independent signed change-log export; authenticated individual account"
+26;employees;23062302;phone;650-593-5441;650-593-5442;24090361;2025-04-22 09:00:00;UPDATE;"Independent signed change-log export; authenticated individual account"
