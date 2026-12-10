@@ -8,6 +8,7 @@ import { useTableColumns } from './useTableColumns'
 export interface TableData {
 	columns: readonly string[]
 	values: readonly (readonly unknown[])[]
+	truncated?: boolean
 }
 
 export interface DataTableProps {
@@ -64,7 +65,10 @@ export function DataTable({ data, width, maxRows = 100, showPagination = true, h
 				onPaginationModelChange={showPagination ? setPaginationModel : undefined}
 				pageSizeOptions={[5, 10, 25, 50]}
 				hideFooter={!showPagination || rows.length === 0}
-				localeText={{ noRowsLabel: 'No rows returned' }}
+				localeText={{
+					noRowsLabel: 'No rows returned',
+					paginationDisplayedRows: ({ from, to }) => `Showing rows ${from}–${to} of ${data.truncated ? 'more than ' : ''}${data.values.length.toLocaleString()}`,
+				}}
 				sx={{
 					border: 0,
 					borderRadius: 2,

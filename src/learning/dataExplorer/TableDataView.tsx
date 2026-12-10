@@ -1,6 +1,6 @@
 import { Alert, Box, Chip, Typography } from '@mui/material'
 
-import { type QueryResult, DataTable } from '@sqlvalley/sql'
+import { type QueryExecutionResult, DataTable } from '@sqlvalley/sql'
 
 import { LoadingScreen } from '@/ui'
 
@@ -8,7 +8,7 @@ interface TableDataViewProps {
 	tableNames: string[]
 	selectedTable: string
 	onTableSelect: (name: string) => void
-	result?: QueryResult
+	result?: QueryExecutionResult
 	loading: boolean
 	error?: Error
 }

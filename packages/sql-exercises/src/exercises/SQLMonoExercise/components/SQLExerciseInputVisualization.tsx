@@ -100,7 +100,7 @@ function useShowSmallDatasetWarning(validationReport: SqlQueryValidationReport |
 		const timeout = setTimeout(() => {
 			let hasRows = false
 			try {
-				hasRows = !!executeQuery(database, validationReport.query)[0]?.values.length
+				hasRows = !!executeQuery(database, validationReport.query, { maxRows: 1 })[0]?.values.length
 			} catch { /* A failed comparison must not change validation feedback. */ }
 			setShowWarningData({ validationReport, database, hasRows })
 		}, 0)

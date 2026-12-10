@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 
 import type { Database } from '@sqlvalley/sqljs'
-import { type QueryResult, executeQuery } from '@sqlvalley/sql'
+import { type QueryExecutionResult, executeQuery } from '@sqlvalley/sql'
 
 import { useCurrentUserExerciseDatabase } from '../../exerciseContext'
 
@@ -16,7 +16,7 @@ interface SqlQueryValidationOptions {
 }
 
 export interface SqlQueryValidationReport {
-	results: QueryResult[]
+	results: QueryExecutionResult[]
 	query: string
 }
 
@@ -35,7 +35,7 @@ export async function validateSqlQuery({ inputValue, database, signal }: SqlQuer
 	// Run the query and check the output.
 	try {
 		if (!database) throw new Error('Database is not ready.')
-		const results = executeQuery(database, query)
+		const results = executeQuery(database, query, { maxRows: 1000 })
 		return { valid: true as const, report: { query, results } satisfies SqlQueryValidationReport }
 	} catch (error) {
 		return { valid: false as const, feedback: formatSqlErrorMessage(error instanceof Error ? error.message : String(error)) }

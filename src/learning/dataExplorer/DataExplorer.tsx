@@ -25,7 +25,7 @@ export function DataExplorer({ tables }: DataExplorerProps) {
 	// Load the table from the right database.
 	const [datasetSize] = useDatasetSize()
 	const database = useDatabase({ tables, size: datasetSize })
-	const { results, error, loading } = useQuery(database, activeTable ? 'SELECT * FROM "' + activeTable.replace(/"/g, '""') + '"' : undefined)
+	const { results, error, loading } = useQuery(database, activeTable ? 'SELECT * FROM "' + activeTable.replace(/"/g, '""') + '"' : undefined, 1000)
 
 	// Render the Data Explorer.
 	return <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
