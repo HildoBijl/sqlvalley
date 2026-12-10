@@ -7,11 +7,11 @@ e_id,first_name,last_name,phone,email,address,city,hire_date,current_salary
 60706330,Evelyn,Hart,408-857-3575,e.hart@herishare.com,"408 The Alameda, Unit 4","San Jose, CA",2023-09-01,180000
 63336966,Marcus,Lee,669-807-4420,m.lee@herishare.com,168 W Washington Ave,"Sunnyvale, CA",2023-09-05,155000
 64166280,Sofia,Ramirez,628-744-8564,s.ramirez@herishare.com,"113 Mission St, Unit 2","San Francisco, CA",2023-09-11,175000
-47132966,Priya,Desai,510-748-3023,p.desai@herishare.com,"2077 Mission Blvd, Apt 13","Fremont, CA",2023-09-15,108000
-72738553,Noah,Chen,408-216-2407,n.chen@herishare.com,"1700 N 3rd St, Unit 18","San Jose, CA",2023-10-06,165000
+47132966,Priya,Desai,,p.desai@herishare.com,"2077 Mission Blvd, Apt 13","Boston, MA",2023-09-15,99000
+72738553,Noah,Chen,408-216-2407,,"1700 N 3rd St, Unit 18","New York, NY",2023-10-06,149000
 10945904,Mia,Thompson,408-807-5512,m.thompson@herishare.com,760 Scott Blvd,"Santa Clara, CA",2023-10-09,
 37959476,Ethan,Park,408-330-9161,e.park@herishare.com,1314 E Evelyn Ave,"Sunnyvale, CA",2023-10-13,172000
-69733054,Aisha,Patel,650-694-3326,a.patel@herishare.com,2366 High St,"Palo Alto, CA",2023-10-20,160000
+69733054,Aisha,Patel,650-694-3326,,2366 High St,"Miami, FL",2023-10-20,144000
 87658927,Julian,Ross,650-814-6262,j.ross@herishare.com,792 Calderon Ave,"Mountain View, CA",2023-10-24,112000
 26887263,Owen,Brooks,408-332-7524,o.brooks@herishare.com,"1420 Benton St, Apt 3","Santa Clara, CA",2023-10-30,190000
 95209691,Chloe,Nguyen,310-256-1118,c.nguyen@herishare.com,403 Melrose Ave,"Los Angeles, CA",2023-11-03,78000

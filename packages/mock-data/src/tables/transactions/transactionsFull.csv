@@ -1205,7 +1205,7 @@ t_id,vendor,buyer,prod_id,date_time,price,validated_by,status
 25030903,ashcroftcapital2,crossventuresart,100994,2025-03-09 15:40:27,327000,42365420,COMPLETED
 25030904,aiden.patel,yorkfieldfurnituredesignarch,100374,2025-03-09 17:21:31,597500,35242525,COMPLETED
 25030905,eastgateindustrialartsmuseum,javier.hayes,100041,2025-03-09 19:15:40,255000,11220767,COMPLETED
-25031001,aaron.olsen,sabrina.shah,100088,2025-03-10 09:20:31,195500,75941901,COMPLETED
+25031001,aaron.olsen,sabrina.shah,100088,2025-03-10 09:20:31,39500,75941901,COMPLETED
 25031002,gmercer_family1,howellartadvisory,100333,2025-03-10 10:33:42,89200,42365420,FAILED
 25031003,abigail.bennett,ashcroftcapital2,100737,2025-03-10 10:48:33,5292000,87658927,COMPLETED
 25031004,heritagerowceramicsmuseum,rothcapital2,100573,2025-03-10 12:02:00,852000,42365420,COMPLETED
@@ -1241,7 +1241,7 @@ t_id,vendor,buyer,prod_id,date_time,price,validated_by,status
 25031201,priya.nelson,wexlercollection,100188,2025-03-12 09:11:15,1053000,87658927,COMPLETED
 25031202,castillocollections,orchardhousecommunityartsfou,100435,2025-03-12 10:33:16,939000,11220767,COMPLETED
 25031203,xavier.jacobs,sabrina.shah,100980,2025-03-12 10:50:23,150500,90907400,COMPLETED
-25031204,howardfineobjects,sabrina.shah,100264,2025-03-12 12:48:19,406500,87292197,COMPLETED
+25031204,howardfineobjects,sabrina.shah,100264,2025-03-12 12:48:19,86500,87292197,COMPLETED
 25031205,stonefieldmaterialcultureins,windermeredesignheritage_org,100979,2025-03-12 13:49:54,524000,11220767,COMPLETED
 25031206,theo.kim,robertsheritagesales,100847,2025-03-12 14:48:21,524500,42365420,COMPLETED
 25031207,castillocollections,foundryzimmermanfineobjects,100714,2025-03-12 15:45:19,1344000,75941901,REVERSED
@@ -1574,7 +1574,7 @@ t_id,vendor,buyer,prod_id,date_time,price,validated_by,status
 25041116,khalil.kapoor,arcadialamauctions,101141,2025-04-11 16:46:32,429500,87658927,COMPLETED
 25041117,northbridgemuseumofmoderncra,harper7,100786,2025-04-11 19:08:42,537000,36058655,COMPLETED
 25041118,emilia.quinn,santiago.alvarez,100770,2025-04-11 19:42:36,2434000,96187039,COMPLETED
-25041119,georgia_elli,howardfineobjects,100725,2025-04-11 20:00:21,2861000,75941901,COMPLETED
+25041119,georgia_elli,howardfineobjects,100725,2025-04-11 20:00:21,286100,75941901,COMPLETED
 25041201,ashcroftcollection,vanefamilyoffice,100873,2025-04-12 09:27:57,532000,96187039,COMPLETED
 25041202,reina.rivera,julia.roberts,101244,2025-04-12 10:48:50,1288000,96187039,COMPLETED
 25041203,longfellowestatecollection,liucollections,100024,2025-04-12 17:31:12,223500,,CANCELLED
@@ -1799,3 +1799,4 @@ t_id,vendor,buyer,prod_id,date_time,price,validated_by,status
 25043012,liucollections,ashcroftcapital2,101146,2025-04-30 16:33:11,606000,11220767,COMPLETED
 25043013,windermerepublicartconservan,crownyoungfineobjects,101248,2025-04-30 17:00:52,161500,16498618,COMPLETED
 25043014,DominicHale,vivian.vega,101190,2025-04-30 17:16:20,607500,36058655,COMPLETED
+25043099,sabrina.shah,harper7,100264,2025-04-30 19:00:00,,,PENDING

@@ -34,6 +34,8 @@ database.run(sql)
 
 The `size` can be `small` or `full` and defaults to `small`. The small datasets are useful for introductory exercises and readable examples; the full datasets provide more realistic query results.
 
+The full CSVs include the story data. The `record_changes` table exists in both sizes when requested, with audit records in the full dataset only.
+
 Available tables can be discovered through `allTableKeys`:
 
 ```ts

@@ -16,6 +16,7 @@ export function SQLValleySchema({ tables = [], singular = false }: { tables: Tab
 		transactions: <><RelationName>transaction{singular ? '' : 's'}</RelationName> (<PrimaryKey>t_id</PrimaryKey>, vendor, buyer, prod_id, date_time, price, validated_by, status)</>,
 		expenses: <><RelationName>expense{singular ? '' : 's'}</RelationName> (<PrimaryKey>exp_id</PrimaryKey>, amount, d_id, description, date, requested_by, approved_by)</>,
 		quarterlyPerformance: <><RelationName>quarterly_performance</RelationName> (<PrimaryKey>quarter</PrimaryKey>, <PrimaryKey>fiscal_year</PrimaryKey>, revenue, operating_expenses, total_transactions, growth_rate, updated_at)</>,
+		recordChanges: <><RelationName>record_change{singular ? '' : 's'}</RelationName> (<PrimaryKey>change_id</PrimaryKey>, table_name, row_key, field_name, old_value, new_value, actor_e_id, changed_at, change_kind, source)</>,
 	}
 
 	return <List items={tables.map(table => <Fragment key={table}>{entries[table]}</Fragment>)} />

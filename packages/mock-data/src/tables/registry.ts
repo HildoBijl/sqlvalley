@@ -12,6 +12,8 @@ import accounts from './accounts'
 import products from './products'
 import transactions from './transactions'
 
+import recordChanges from './recordChanges'
+
 export const tableRegistry = {
 	// Company internals.
 	departments,
@@ -27,6 +29,9 @@ export const tableRegistry = {
 	accounts,
 	products,
 	transactions,
+
+	// Audit evidence.
+	recordChanges,
 } satisfies Record<string, TableDefinition>
 
 export type TableKey = keyof typeof tableRegistry
