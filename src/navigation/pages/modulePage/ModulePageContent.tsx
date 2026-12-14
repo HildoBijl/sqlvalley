@@ -1,6 +1,8 @@
 import { Alert, Box } from '@mui/material'
 import { EditNote, School } from '@mui/icons-material'
 
+import { useCurrentUserModuleDatabase } from '@sqlvalley/sql-exercises'
+
 import { LoadingScreen } from '@/ui'
 import { type ModuleContent, LearningHeader, LearningTabs, DataExplorer, InteractivePractice, StaticPractice, CompletionDialog, CompleteModuleButton } from '@/learning'
 import type { ModuleId } from '@/curriculum'
@@ -13,7 +15,8 @@ import { useModuleData, useModuleProgress, useModuleNavigation, useModulePageTab
 export function ModulePageContent({ moduleId, content }: { moduleId: ModuleId; content: ModuleContent }) {
 	// Call various hooks to gather data from different sources.
 	const moduleData = useModuleData(moduleId, content)
-	const { isSkill, presentation, Practice, tables, hasInteractivePractice } = moduleData
+	const { isSkill, presentation, Practice, hasInteractivePractice } = moduleData
+	const database = useCurrentUserModuleDatabase()
 	const { completed, isModuleCompleted, exerciseProgress, completeModule } = useModuleProgress(moduleId)
 	const { backPath, returnToOverview, continueToNext } = useModuleNavigation(moduleId, isModuleCompleted)
 	const { tabs, currentTab, handleTabChange, selectTab } = useModulePageTabs(moduleData, completed)
@@ -36,7 +39,7 @@ export function ModulePageContent({ moduleId, content }: { moduleId: ModuleId; c
 			{currentTab === 'theory' && <ModuleContentTab content={content} contentKey="Theory" />}
 			{currentTab === 'practice' && Practice && <StaticPractice component={Practice} onComplete={completeModule} isCompleted={completed} />}
 			{currentTab === 'practice' && hasInteractivePractice && <InteractivePracticeTab skillId={moduleId} />}
-			{currentTab === 'data' && <DataExplorer tables={tables} />}
+			{currentTab === 'data' && <DataExplorer database={database} />}
 			{currentTab === 'summary' && <ModuleContentTab content={content} contentKey="Summary" />}
 		</LearningTabs>
 

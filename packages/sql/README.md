@@ -73,7 +73,9 @@ A handle exposes `database`, `loading`, `error`, and `reset()`. Omit `tables` to
 
 Without a `key`, databases close when their consumer unmounts. An optional `key` shares and retains matching databases until the provider unmounts or its source changes; this does not persist across page reloads.
 
-`useQuery` reruns when its database or query changes; an undefined query skips execution. `useQueryResult` returns only the first result. For explicit execution, call the exported `executeQuery(handle.database, query)` once available. It executes all statements and preserves column metadata for empty result sets, unlike SQL.js `exec()`. Mutations do not automatically refresh other queries.
+`useQuery` reruns when its database, query, or tracked database revision changes; an undefined query skips execution. `useQueryResult` returns only the first result. For explicit execution, call the exported `executeQuery(handle.database, query)` once available. It executes all statements and preserves column metadata for empty result sets, unlike SQL.js `exec()`.
+
+Set `trackChanges: true` when acquiring a database to have `executeQuery` publish observed row or schema writes automatically. `useDatabaseRevision(database)` returns zero for a fresh database and increments on tracked changes. A reset replaces the database and starts a fresh revision.
 
 For previews, pass `{ maxRows: 1000 }` to `executeQuery` or `1000` as the third argument to `useQuery`. The limit applies to each result set. A result has `truncated: true` if SQLite yields another row beyond the limit. `DataTable` uses that flag in its pagination footer.
 

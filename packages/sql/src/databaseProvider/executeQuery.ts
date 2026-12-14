@@ -1,7 +1,13 @@
 import type { Database, QueryExecResult } from '@sqlvalley/sqljs'
 
+import { trackDatabaseChanges } from './databaseChanges'
+
 // Unlike SQL.js exec(), keep the column names of SELECTs that return no rows.
 export function executeQuery(database: Database, query: string, { maxRows = Infinity }: { maxRows?: number } = {}): QueryExecutionResult[] {
+	return trackDatabaseChanges(database, () => readQueryResults(database, query, maxRows))
+}
+
+function readQueryResults(database: Database, query: string, maxRows: number): QueryExecutionResult[] {
 	const results: QueryExecutionResult[] = []
 	const statements = database.iterateStatements(query)
 	try {

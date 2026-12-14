@@ -39,7 +39,7 @@ interface DatabaseProviderProps {
 }
 
 function MultipleDatabaseProvider({ moduleId, tableKeys, children }: DatabaseProviderProps) {
-	const userDatabases = useDatabases({ key: `module:${moduleId}:user`, tables: tableKeys })
+	const userDatabases = useDatabases({ key: `module:${moduleId}:user`, tables: tableKeys, trackChanges: true })
 	const gradingDatabases = useDatabases({ key: `module:${moduleId}:grading`, tables: tableKeys })
 	return <ModuleDatabaseProvider moduleId={moduleId} tableKeys={tableKeys} userDatabases={userDatabases} gradingDatabases={gradingDatabases}>{children}</ModuleDatabaseProvider>
 }

@@ -1,6 +1,7 @@
 import type { Database, SqlJsStatic } from '@sqlvalley/sqljs'
 
 import type { DatabaseSource, DatabaseSnapshot } from './types'
+import { enableDatabaseChangeTracking } from './databaseChanges'
 
 // A caching entry: its origins, the snapshot to the database that was created for it, and the listeners that follow it.
 interface Entry {
@@ -90,22 +91,23 @@ export class DatabaseCache {
 	// Try creating a database from a given entry.
 	private createSnapshot(entry: Entry): DatabaseSnapshot {
 		try {
+			const options = JSON.parse(entry.signature) as { size?: string; tables: string[]; trackChanges?: boolean }
 			if (entry.sql === undefined) { // Remember the SQL to only build it once, even if the create fails.
-				const options = JSON.parse(entry.signature) as { size?: string; tables: string[] }
-				entry.sql = this.source.buildSql(options)
+				entry.sql = this.source.buildSql({ size: options.size, tables: options.tables })
 			}
-			return this.create(entry.sql)
+			return this.create(entry.sql, options.trackChanges)
 		} catch (error) {
 			return { database: undefined, error: error instanceof Error ? error : new Error(String(error)) }
 		}
 	}
 
 	// Build a new database from the given SQL command.
-	private create(sql: string): DatabaseSnapshot {
+	private create(sql: string, trackChanges = false): DatabaseSnapshot {
 		let database: Database | undefined
 		try {
 			database = new this.engine.Database()
 			if (sql) database.run(sql)
+			if (trackChanges) enableDatabaseChangeTracking(database)
 			return { database, error: undefined }
 		} catch (error) {
 			database?.close()
