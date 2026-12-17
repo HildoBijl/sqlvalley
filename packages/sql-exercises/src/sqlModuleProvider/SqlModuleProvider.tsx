@@ -18,14 +18,15 @@ interface SqlModuleProviderProps {
 	moduleId: ModuleId
 	moduleTree: ModuleTree
 	tablesIntroducedByModule: TablesIntroducedByModule
+	allowDatabaseWrites?: boolean
 	children: ReactNode
 }
 
-export function SqlModuleProvider({ moduleId, moduleTree, tablesIntroducedByModule, children }: SqlModuleProviderProps) {
+export function SqlModuleProvider({ moduleId, moduleTree, tablesIntroducedByModule, allowDatabaseWrites = false, children }: SqlModuleProviderProps) {
 	const { source } = useDatabaseContext()
 	const tableKeys = useMemo(() => getAvailableTableKeys({ moduleId, moduleTree, tablesIntroducedByModule }), [moduleId, moduleTree, tablesIntroducedByModule])
 	if (!Object.values(sqlDatasetSizes).every(size => source.datasetSizes?.includes(size))) throw new Error('SqlModuleProvider requires a database source with both small and full dataset sizes.')
-	return <MultipleDatabaseProvider moduleId={moduleId} tableKeys={tableKeys}>{children}</MultipleDatabaseProvider>
+	return <MultipleDatabaseProvider moduleId={moduleId} tableKeys={tableKeys} readOnly={!allowDatabaseWrites}>{children}</MultipleDatabaseProvider>
 }
 
 /*
@@ -38,9 +39,9 @@ interface DatabaseProviderProps {
 	children: ReactNode
 }
 
-function MultipleDatabaseProvider({ moduleId, tableKeys, children }: DatabaseProviderProps) {
-	const userDatabases = useDatabases({ key: `module:${moduleId}:user`, tables: tableKeys, trackChanges: true })
-	const gradingDatabases = useDatabases({ key: `module:${moduleId}:grading`, tables: tableKeys })
+function MultipleDatabaseProvider({ moduleId, tableKeys, children, readOnly }: DatabaseProviderProps & { readOnly: boolean }) {
+	const userDatabases = useDatabases({ key: `module:${moduleId}:user`, tables: tableKeys, trackChanges: true, readOnly })
+	const gradingDatabases = useDatabases({ key: `module:${moduleId}:grading`, tables: tableKeys, readOnly })
 	return <ModuleDatabaseProvider moduleId={moduleId} tableKeys={tableKeys} userDatabases={userDatabases} gradingDatabases={gradingDatabases}>{children}</ModuleDatabaseProvider>
 }
 
@@ -76,6 +77,7 @@ function ModuleDatabaseProvider({ moduleId, tableKeys, userDatabases, gradingDat
 		}
 	}, [moduleId, tableKeys, userDatabases, gradingDatabases])
 
+	// Wrap the context in a resources loader.
 	const resources = useMemo<ExerciseResources<SqlModuleContext>>(() => {
 		const handles = [...userDatabases.values(), ...gradingDatabases.values()]
 		const loading = handles.some(handle => handle.loading)
@@ -85,7 +87,7 @@ function ModuleDatabaseProvider({ moduleId, tableKeys, userDatabases, gradingDat
 		return { loading: false, context }
 	}, [context, userDatabases, gradingDatabases])
 
-	// Wrap the contents with a ModuleContextProvider with the respective value.
+	// Put the resources in a context to provide it to the children.
 	return <ModuleContextProvider value={resources}>
 		{children}
 	</ModuleContextProvider>

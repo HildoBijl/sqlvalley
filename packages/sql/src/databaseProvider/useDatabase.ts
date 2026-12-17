@@ -7,6 +7,7 @@ import type { DatabaseCache, DatabaseCacheConnection } from './databaseCache'
 import { useDatabaseContext } from './context'
 
 interface DatabaseSelection {
+	readOnly?: boolean
 	key?: string
 	tables?: readonly string[]
 	trackChanges?: boolean
@@ -21,12 +22,11 @@ export interface DatabasesOptions extends DatabaseSelection {
 }
 
 // All data to request the databases gathered into one object.
-interface DatabaseRequest {
+interface DatabaseRequest extends DatabaseSelection {
 	key?: string
 	tables: string[]
 	sizes?: string[]
 	grouped: boolean
-	trackChanges?: boolean
 	cache: DatabaseCache | undefined
 	error: Error | undefined
 }
@@ -40,8 +40,8 @@ interface DatabaseState {
 type SerializedDatabaseRequest = Omit<DatabaseRequest, 'cache' | 'error'>
 
 // Get a database for the given tables and size. Keyed databases are retained and shared.
-export function useDatabase({ key, tables, size, trackChanges }: DatabaseOptions = {}): DatabaseHandle {
-	return useDatabaseHandles({ key, tables, trackChanges }, size === undefined ? undefined : [size], false).get(size)!
+export function useDatabase({ size, ...options }: DatabaseOptions = {}): DatabaseHandle {
+	return useDatabaseHandles(options, size === undefined ? undefined : [size], false).get(size)!
 }
 
 // Own databases for the selected sizes, defaulting to all source sizes.
@@ -52,12 +52,12 @@ export function useDatabases(options: DatabasesOptions = {}): ReadonlyMap<string
 // Shared lifecycle for single databases and collections, independent of caller array identity.
 function useDatabaseHandles(options: DatabaseSelection, sizes?: readonly string[]): ReadonlyMap<string, DatabaseHandle>
 function useDatabaseHandles(options: DatabaseSelection, sizes: readonly string[] | undefined, grouped: false): ReadonlyMap<string | undefined, DatabaseHandle>
-function useDatabaseHandles({ key, tables, trackChanges }: DatabaseSelection, sizes?: readonly string[], grouped = true): ReadonlyMap<string | undefined, DatabaseHandle> {
+function useDatabaseHandles({ key, tables, trackChanges, readOnly }: DatabaseSelection, sizes?: readonly string[], grouped = true): ReadonlyMap<string | undefined, DatabaseHandle> {
 	const { source, cache, error } = useDatabaseContext()
 	const selectedSizes = grouped ? sizes ?? source.datasetSizes : sizes
 
 	// Set up a stable request: an object whose data is sufficient to load the databases.
-	const signature = JSON.stringify({ key, tables: [...new Set(tables ?? source.tableKeys)].sort(), sizes: selectedSizes, grouped, trackChanges })
+	const signature = JSON.stringify({ key, tables: [...new Set(tables ?? source.tableKeys)].sort(), sizes: selectedSizes, grouped, trackChanges, readOnly })
 	const request = useMemo<DatabaseRequest>(() => {
 		const options = JSON.parse(signature) as SerializedDatabaseRequest
 		return { ...options, cache, error }
@@ -92,7 +92,7 @@ function useDatabaseHandles({ key, tables, trackChanges }: DatabaseSelection, si
 			// Try to acquire a database from the cache, or store the error if it fails.
 			const cacheKey = request.grouped && request.key !== undefined ? { group: request.key, size } : request.key
 			try {
-				connection = request.cache.acquire(cacheKey, JSON.stringify({ size, tables: request.tables, trackChanges: request.trackChanges || undefined }), storeSnapshotInState)
+				connection = request.cache.acquire(cacheKey, JSON.stringify({ size, tables: request.tables, trackChanges: request.trackChanges || undefined, readOnly: request.readOnly || undefined }), storeSnapshotInState)
 				connections.push(connection)
 			} catch (error) {
 				storeSnapshotInState({ database: undefined, error: error instanceof Error ? error : new Error(String(error)) })

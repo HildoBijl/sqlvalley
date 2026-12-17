@@ -71,6 +71,8 @@ const { results, loading, error } = useQuery(handle, 'SELECT * FROM employees')
 
 A handle exposes `database`, `loading`, `error`, and `reset()`. Omit `tables` to load all tables. Specify `size` when the source declares dataset sizes, and omit it otherwise. `useDatabases({ tables, sizes })` returns handles for several sizes; omitting `sizes` selects all declared sizes.
 
+Pass `readOnly: true` when acquiring a database to restrict `executeQuery` to read-only SQL after the dataset is loaded and after each reset. Pass `{ readOnly: true }` to `executeQuery` to enforce the same policy for a single call on a writable database.
+
 Without a `key`, databases close when their consumer unmounts. An optional `key` shares and retains matching databases until the provider unmounts or its source changes; this does not persist across page reloads.
 
 `useQuery` reruns when its database, query, or tracked database revision changes; an undefined query skips execution. `useQueryResult` returns only the first result. For explicit execution, call the exported `executeQuery(handle.database, query)` once available. It executes all statements and preserves column metadata for empty result sets, unlike SQL.js `exec()`.

@@ -35,7 +35,7 @@ export async function validateSqlQuery({ inputValue, database, signal }: SqlQuer
 	// Run the query and check the output.
 	try {
 		if (!database) throw new Error('Database is not ready.')
-		const results = executeQuery(database, query, { maxRows: 1000 })
+		const results = executeQuery(database, query, { maxRows: 1000, readOnly: true })
 		return { valid: true as const, report: { query, results } satisfies SqlQueryValidationReport }
 	} catch (error) {
 		return { valid: false as const, feedback: formatSqlErrorMessage(error instanceof Error ? error.message : String(error)) }

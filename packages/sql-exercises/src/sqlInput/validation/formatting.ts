@@ -24,6 +24,10 @@ const sqlErrorPatterns: Array<{
 	format: (match: RegExpMatchArray) => string
 }> = [
 		{
+			pattern: /readonly database|read-only queries are allowed/i,
+			format: () => 'Only read-only queries are allowed in the preview.',
+		},
+		{
 			pattern: /no such column:\s*("?)([^"\s]+)\1/i,
 			format: match => `Did not recognize column "${match[2]}". Check spelling or table schema.`,
 		},

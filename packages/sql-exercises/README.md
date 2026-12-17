@@ -71,6 +71,8 @@ Its module provider exposes `{ loading, error?, context }`. The inner `SqlModule
 
 Dataset selection is provided by `DatabaseProvider` through `useDatasetSize()`. The application supplies its persisted preference; SQL inputs and visualizations remain independent of the store. Grading continues to use the full grading database regardless of this selection.
 
+SQL module databases are read-only by default. To opt into writable databases, export a module provider that wraps `SqlModuleProvider` and passes it `allowDatabaseWrites`. Automatic exercise previews always run read-only. Write exercises will need an explicit execution control.
+
 Each application module index exports its configured `ModuleProvider`. `ModulePage` loads this independently of exercise definitions and wraps the shared `ModulePageContent` in it, keyed by module ID. The interactive practice tab reads module context and passes the resource wrapper explicitly to `ExerciseManager`. Theory and summary examples use the curriculum hook `useTheoryPageDatabase()`, which selects the small grading database. Data-explorer integration can migrate separately.
 
 

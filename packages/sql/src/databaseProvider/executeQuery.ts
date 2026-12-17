@@ -1,10 +1,11 @@
 import type { Database, QueryExecResult } from '@sqlvalley/sqljs'
 
 import { trackDatabaseChanges } from './databaseChanges'
+import { runWithDatabasePolicy } from './readOnlyDatabase'
 
 // Unlike SQL.js exec(), keep the column names of SELECTs that return no rows.
-export function executeQuery(database: Database, query: string, { maxRows = Infinity }: { maxRows?: number } = {}): QueryExecutionResult[] {
-	return trackDatabaseChanges(database, () => readQueryResults(database, query, maxRows))
+export function executeQuery(database: Database, query: string, { maxRows = Infinity, readOnly = false }: { maxRows?: number; readOnly?: boolean } = {}): QueryExecutionResult[] {
+	return runWithDatabasePolicy(database, query, readOnly, () => trackDatabaseChanges(database, () => readQueryResults(database, query, maxRows)))
 }
 
 function readQueryResults(database: Database, query: string, maxRows: number): QueryExecutionResult[] {
